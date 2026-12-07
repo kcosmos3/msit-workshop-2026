@@ -35,6 +35,14 @@ main{max-width:720px;margin:0 auto;padding:0 max(4vw,14px)}
 .tally .big{font:800 48px/1 "Schibsted Grotesk",sans-serif;color:var(--prid)}
 .tally p{margin:0;font-size:15px;line-height:1.45}
 .tally p b{display:block;font-size:17px}
+.vis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--bg);border-radius:12px;padding:4px;margin:12px 0 0}
+.compose .vis label{margin:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:9px;font-size:15px;font-weight:700;color:var(--sub);cursor:pointer}
+.vis input{position:absolute;opacity:0;pointer-events:none}
+.vis label:has(input:checked){background:var(--pri);color:#fff}
+.vis label:has(input:focus-visible){outline:3px solid var(--pri);outline-offset:2px}
+.vhint{font-size:13px;margin:6px 2px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-right:6px;background:var(--pink);color:var(--pinkink)}
+.tag.pub{background:var(--pri);color:#fff}
 .mine{display:none;margin:10px 0 0;font-size:14px;font-weight:700;color:var(--prid)}
 .compose{background:var(--pink);color:var(--pinkink);border-radius:18px;padding:16px}
 .compose label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
@@ -107,18 +115,18 @@ body.home nav{display:none}body.home{padding-bottom:env(safe-area-inset-bottom)}
 
 <section class="view" id="v-ask" hidden>
   <h2>자룡님께 궁금한 것을 물어보세요</h2>
-  <p class="lede">무엇이든 편하게 남겨 주세요. 작성자 정보는 저장되지 않고, 남긴 글은 진행자만 볼 수 있습니다.</p>
-  <div class="tally"><span class="big num" id="n-qna">0</span><p><b>명이 질문을 남겼어요</b>다른 참가자에게는 글 내용이 보이지 않아요</p></div>
+  <p class="lede">무엇이든 편하게 남겨 주세요. 작성자 정보는 저장되지 않습니다. 공개로 보내면 모든 참가자가 함께 보고, 비공개로 보내면 진행자만 봅니다.</p>
+  <div class="tally"><span class="big num" id="n-qna">0</span><p><b>명이 질문을 남겼어요</b>비공개 질문은 진행자만 볼 수 있어요</p></div>
   <form class="compose" data-kind="qna">
     <label for="t-qna">질문</label>
     <textarea id="t-qna" maxlength="500" placeholder="궁금한 점을 적어 주세요"></textarea>
+    <div class="vis" role="radiogroup" aria-label="공개 여부"><label><input type="radio" name="vis-qna" value="pub" checked>공개</label><label><input type="radio" name="vis-qna" value="priv">비공개</label></div>
+    <p class="vhint" id="vh-qna">모든 참가자가 이 질문을 볼 수 있어요</p>
     <div class="row"><span class="hint"><span class="num" id="c-qna">0</span>/500</span><button class="btn" type="submit">익명으로 보내기</button></div>
   </form>
   <p class="mine" id="m-qna">내 질문이 전달됐어요. 더 보내셔도 됩니다.</p>
-  <div id="adm-qna" hidden>
-    <div class="bar"><h3>받은 질문 <span class="num" id="p-qna">0</span>개 · 진행자 전용</h3></div>
-    <div id="list-qna"></div>
-  </div>
+  <div class="bar"><h3 id="lt-qna">공개 질문 <span class="num" id="p-qna">0</span>개</h3></div>
+  <div id="list-qna"><p class="empty">불러오는 중…</p></div>
 </section>
 
 <section class="view" id="v-events" hidden>
@@ -139,25 +147,25 @@ body.home nav{display:none}body.home{padding-bottom:env(safe-area-inset-bottom)}
 
 <section class="view" id="v-praise" hidden>
   <h2>칭찬합시다</h2>
-  <p class="lede">고마웠던 동료, 멋졌던 순간을 자유롭게 칭찬해 주세요. 작성자 정보는 저장되지 않고, 남긴 글은 진행자만 볼 수 있습니다.</p>
-  <div class="tally"><span class="big num" id="n-praise">0</span><p><b>명이 칭찬을 남겼어요</b>다른 참가자에게는 글 내용이 보이지 않아요</p></div>
+  <p class="lede">고마웠던 동료, 멋졌던 순간을 자유롭게 칭찬해 주세요. 작성자 정보는 저장되지 않습니다. 공개로 보내면 모든 참가자가 함께 보고, 비공개로 보내면 진행자만 봅니다.</p>
+  <div class="tally"><span class="big num" id="n-praise">0</span><p><b>명이 칭찬을 남겼어요</b>비공개 칭찬은 진행자만 볼 수 있어요</p></div>
   <form class="compose" data-kind="praise">
     <label for="to-praise">칭찬할 분 (선택)</label>
     <input id="to-praise" maxlength="40" placeholder="예: 정책총괄과 김OO 주무관">
     <label for="t-praise">칭찬 한마디</label>
     <textarea id="t-praise" maxlength="500" placeholder="어떤 점이 고마웠나요?"></textarea>
+    <div class="vis" role="radiogroup" aria-label="공개 여부"><label><input type="radio" name="vis-praise" value="pub" checked>공개</label><label><input type="radio" name="vis-praise" value="priv">비공개</label></div>
+    <p class="vhint" id="vh-praise">모든 참가자가 이 칭찬을 볼 수 있어요</p>
     <div class="row"><span class="hint"><span class="num" id="c-praise">0</span>/500</span><button class="btn" type="submit">익명으로 칭찬하기</button></div>
   </form>
   <p class="mine" id="m-praise">내 칭찬이 전달됐어요. 더 보내셔도 됩니다.</p>
-  <div id="adm-praise" hidden>
-    <div class="bar"><h3>받은 칭찬 <span class="num" id="p-praise">0</span>개 · 진행자 전용</h3></div>
-    <div id="list-praise"></div>
-  </div>
+  <div class="bar"><h3 id="lt-praise">공개 칭찬 <span class="num" id="p-praise">0</span>개</h3></div>
+  <div id="list-praise"><p class="empty">불러오는 중…</p></div>
 </section>
 
 <section class="view" id="v-admin" hidden>
   <h2>진행자 로그인</h2>
-  <p class="lede">진행자만 사용합니다. 로그인하면 받은 질문·칭찬을 읽고, 부적절한 글과 사진을 삭제할 수 있습니다.</p>
+  <p class="lede">진행자만 사용합니다. 로그인하면 비공개 질문·칭찬까지 모두 읽고, 부적절한 글과 사진을 삭제할 수 있습니다.</p>
   <form class="compose" id="login">
     <label for="em">이메일</label><input id="em" type="email" autocomplete="username" required>
     <label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password" required>
@@ -198,7 +206,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TABS = ['home','ask','events','praise','admin'];
 const BOARDS = ['qna','praise'];
-const S = {ready:false, uid:null, mod:false, email:'', people:{qna:{},praise:{}}, posts:{qna:[],praise:[]}, events:[], photo:null};
+const S = {ready:false, uid:null, mod:false, email:'', people:{qna:{},praise:{}}, posts:{qna:[],praise:[]}, pub:{qna:[],praise:[]}, events:[], photo:null};
 let F, db, auth;
 const subs = {posts:{}};
 
@@ -217,26 +225,31 @@ function renderBoard(k){
   const n=Object.keys(S.people[k]).length;
   $('#n-'+k).textContent=n;
   $('#m-'+k).style.display=S.uid&&S.people[k][S.uid]?'block':'none';
-  $('#adm-'+k).hidden=!S.mod;
-  if(!S.mod) return;
-  const arr=S.posts[k];
-  $('#p-'+k).textContent=arr.length;
-  $('#list-'+k).innerHTML=!arr.length?'<p class="empty">아직 받은 글이 없어요.</p>':arr.map(p=>`<article class="post">${p.to?`<p class="to">To. ${esc(p.to)}</p>`:''}<p class="txt">${esc(p.text)}</p><div class="meta"><span>${ago(p.createdAt)}</span><button type="button" class="del" data-del="${k}" data-id="${esc(p.id)}">삭제</button></div></article>`).join('');
+  if(!S.ready) return;
+  const word=k==='qna'?'질문':'칭찬';
+  const pub=S.pub[k].map(p=>({...p,node:k+'Public',pub:true}));
+  const arr=S.mod?pub.concat(S.posts[k].map(p=>({...p,node:k,pub:false}))).sort((a,b)=>b.createdAt-a.createdAt):pub;
+  $('#lt-'+k).innerHTML=S.mod?`받은 ${word} 전체 <span class="num">${arr.length}</span>개 · 진행자 화면`:`공개 ${word} <span class="num">${arr.length}</span>개`;
+  $('#list-'+k).innerHTML=!arr.length?`<p class="empty">아직 공개된 ${word}이 없어요.</p>`:arr.map(p=>`<article class="post">${p.to?`<p class="to">To. ${esc(p.to)}</p>`:''}<p class="txt">${esc(p.text)}</p><div class="meta"><span>${S.mod?`<span class="tag${p.pub?' pub':''}">${p.pub?'공개':'비공개'}</span>`:''}${ago(p.createdAt)}</span>${S.mod?`<button type="button" class="del" data-del="${p.node}" data-id="${esc(p.id)}">삭제</button>`:''}</div></article>`).join('');
 }
 $$('form.compose[data-kind]').forEach(f=>{
   const k=f.dataset.kind, ta=$('#t-'+k);
   ta.addEventListener('input',()=>$('#c-'+k).textContent=ta.value.length);
+  const word=k==='qna'?'질문':'칭찬';
+  f.querySelectorAll('[name=vis-'+k+']').forEach(r=>r.addEventListener('change',()=>{$('#vh-'+k).textContent=r.value==='pub'?`모든 참가자가 이 ${word}을 볼 수 있어요`:`진행자만 이 ${word}을 볼 수 있어요`}));
   f.addEventListener('submit',async e=>{
     e.preventDefault(); const text=ta.value.trim(); if(!text) return toast('내용을 입력해 주세요');
     if(!db||!S.uid) return toast('연결 중이에요. 잠시 후 다시 눌러 주세요');
     const btn=f.querySelector('button[type=submit]'); btn.disabled=true;
     const d={text:text.slice(0,500), createdAt:F.serverTimestamp()};
     if(k==='praise'){const to=$('#to-praise').value.trim().slice(0,40); if(to) d.to=to}
-    const key=F.push(F.ref(db,k)).key;
+    const isPub=(f.querySelector('[name=vis-'+k+']:checked')||{}).value==='pub';
+    const node=isPub?k+'Public':k;
+    const key=F.push(F.ref(db,node)).key;
     try{
-      await F.update(F.ref(db),{[k+'/'+key]:d, ['respondents/'+k+'/'+S.uid]:true});
+      await F.update(F.ref(db),{[node+'/'+key]:d, ['respondents/'+k+'/'+S.uid]:true});
       ta.value=''; $('#c-'+k).textContent=0; if(k==='praise')$('#to-praise').value='';
-      toast('익명으로 전달됐어요');
+      toast(isPub?'공개로 등록됐어요':'진행자에게만 전달됐어요');
     }catch(err){toast(errMsg(err))} finally{btn.disabled=false}
   });
 });
@@ -365,9 +378,13 @@ function renderAdmin(){
     auth=au.getAuth(a); db=rd.getDatabase(a);
   }catch(e){console.error(e); banner('서버에 연결하지 못했어요. 네트워크를 확인하고 새로고침해 주세요.'); return}
   const timer=setTimeout(()=>{if(!S.ready) banner('연결이 느려요. 잠시만 기다려 주세요.')},10000);
-  const pending=new Set(['qna','praise','events']);
+  const pending=new Set(['qna','praise','qnaPublic','praisePublic','events']);
   const done=key=>{pending.delete(key); if(!pending.size&&!S.ready){S.ready=true; clearTimeout(timer); if($('#banner').textContent.startsWith('연결이')) banner('')} renderAll()};
   BOARDS.forEach(k=>F.onValue(F.ref(db,'respondents/'+k),s=>{S.people[k]=s.val()||{}; done(k)},fail));
+  BOARDS.forEach(k=>F.onValue(F.query(F.ref(db,k+'Public'),F.orderByChild('createdAt'),F.limitToLast(500)),s=>{
+    const arr=[]; s.forEach(c=>{const x=c.val()||{}; arr.push({id:c.key, text:x.text, to:x.to, createdAt:typeof x.createdAt==='number'?x.createdAt:Date.now()})});
+    S.pub[k]=arr.reverse(); done(k+'Public');
+  },fail));
   F.onValue(F.query(F.ref(db,'events'),F.orderByChild('createdAt'),F.limitToLast(300)),s=>{
     const arr=[]; s.forEach(c=>{const x=c.val()||{}; arr.push({id:c.key, dept:String(x.dept||''), desc:String(x.desc||''), thumb:x.thumb, createdAt:typeof x.createdAt==='number'?x.createdAt:Date.now()})});
     S.events=arr.reverse(); done('events');
