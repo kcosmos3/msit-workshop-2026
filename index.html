@@ -36,8 +36,8 @@ main{max-width:720px;margin:0 auto;padding:0 max(4vw,14px)}
 .tally p{margin:0;font-size:15px;line-height:1.45}
 .tally p b{display:block;font-size:17px}
 .vis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:var(--bg);border-radius:12px;padding:4px;margin:12px 0 0}
-.compose .vis label{margin:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:9px;font-size:15px;font-weight:700;color:var(--sub);cursor:pointer}
-.vis input{position:absolute;opacity:0;pointer-events:none}
+.compose .vis label{position:relative;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:9px;font-size:15px;font-weight:700;color:var(--sub);cursor:pointer}
+.compose .vis input{position:absolute;inset:0;width:1px;height:1px;padding:0;margin:0;border:0;opacity:0;pointer-events:none}
 .vis label:has(input:checked){background:var(--pri);color:#fff}
 .vis label:has(input:focus-visible){outline:3px solid var(--pri);outline-offset:2px}
 .vhint{font-size:13px;margin:6px 2px 0}
@@ -94,7 +94,7 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible,.pick:focus-with
 #lb img{max-width:100%;max-height:72vh;object-fit:contain;margin:0 auto;border-radius:8px}
 #lb figcaption{max-width:640px;margin:0 auto;width:100%;font-size:15px}
 #lb figcaption p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 max(max(4vw,14px),calc((100% - 720px)/2 + max(4vw,14px))) env(safe-area-inset-bottom);z-index:5}
 nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;color:var(--sub);text-decoration:none;font-size:12px;font-weight:500;text-align:center;line-height:1.2;padding:4px}
 nav a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav a[aria-current=page]{color:var(--prid);font-weight:700}
@@ -122,7 +122,7 @@ body.home nav{display:none}body.home{padding-bottom:env(safe-area-inset-bottom)}
 <section class="view" id="v-ask" hidden>
   <h2>자룡님께 궁금한 것을 물어보세요</h2>
   <p class="lede">무엇이든 편하게 남겨 주세요. 작성자 정보는 저장되지 않습니다. 공개로 보내면 모든 참가자가 함께 보고, 비공개로 보내면 진행자만 봅니다.</p>
-  <div class="tally"><span class="big num" id="n-qna">0</span><p><b>명이 질문을 남겼어요</b>비공개 질문은 진행자만 볼 수 있어요</p></div>
+  <div class="tally"><span class="big num" id="n-qna">0</span><p><b>개의 질문이 올라왔어요</b><span id="nb-qna">비공개 질문은 진행자만 볼 수 있어요</span></p></div>
   <form class="compose" data-kind="qna">
     <label for="t-qna">질문</label>
     <textarea id="t-qna" maxlength="500" placeholder="궁금한 점을 적어 주세요"></textarea>
@@ -140,7 +140,7 @@ body.home nav{display:none}body.home{padding-bottom:env(safe-area-inset-bottom)}
   <p class="lede">우리 과의 올해 주요 장면을 사진과 함께 올려 주세요. 올린 사진은 모든 참가자가 함께 봅니다.</p>
   <form class="compose" id="ev-form">
     <label for="ev-dept">과 이름</label>
-    <input id="ev-dept" maxlength="30" placeholder="예: 정책총괄과" autocomplete="organization" required>
+    <input id="ev-dept" maxlength="30" placeholder="예: 연구개발정책과" autocomplete="organization" required>
     <span class="hint" style="display:block;font-weight:700;margin-bottom:6px">사진</span>
     <label class="pick" id="ev-pick"><input type="file" id="ev-file" accept="image/*" aria-label="사진 고르기"><span id="ev-ph"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>눌러서 사진 고르기</span></label>
     <label for="ev-desc">설명</label>
@@ -154,10 +154,10 @@ body.home nav{display:none}body.home{padding-bottom:env(safe-area-inset-bottom)}
 <section class="view" id="v-praise" hidden>
   <h2>칭찬합시다</h2>
   <p class="lede">고마웠던 동료, 멋졌던 순간을 자유롭게 칭찬해 주세요. 작성자 정보는 저장되지 않습니다. 공개로 보내면 모든 참가자가 함께 보고, 비공개로 보내면 진행자만 봅니다.</p>
-  <div class="tally"><span class="big num" id="n-praise">0</span><p><b>명이 칭찬을 남겼어요</b>비공개 칭찬은 진행자만 볼 수 있어요</p></div>
+  <div class="tally"><span class="big num" id="n-praise">0</span><p><b>개의 칭찬이 올라왔어요</b><span id="nb-praise">비공개 칭찬은 진행자만 볼 수 있어요</span></p></div>
   <form class="compose" data-kind="praise">
     <label for="to-praise">칭찬할 분 (선택)</label>
-    <input id="to-praise" maxlength="40" placeholder="예: 정책총괄과 김OO 주무관">
+    <input id="to-praise" maxlength="40" placeholder="예: 연구개발정책과 김OO 주무관">
     <label for="t-praise">칭찬 한마디</label>
     <textarea id="t-praise" maxlength="500" placeholder="어떤 점이 고마웠나요?"></textarea>
     <div class="vis" role="radiogroup" aria-label="공개 여부"><label><input type="radio" name="vis-praise" value="pub" checked>공개</label><label><input type="radio" name="vis-praise" value="priv">비공개</label></div>
@@ -225,7 +225,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TABS = ['home','ask','events','praise','admin'];
 const BOARDS = ['qna','praise'];
-const S = {ready:false, uid:null, mod:false, email:'', people:{qna:{},praise:{}}, posts:{qna:[],praise:[]}, pub:{qna:[],praise:[]}, mine:{}, myPriv:{qna:{},praise:{}}, edit:null, events:[], photo:null};
+const S = {ready:false, uid:null, mod:false, email:'', stubs:{qna:{},praise:{}}, posts:{qna:[],praise:[]}, pub:{qna:[],praise:[]}, mine:{}, myPriv:{qna:{},praise:{}}, edit:null, events:[], photo:null};
 let F, db, auth;
 const subs = {posts:{}, mine:null, priv:{}};
 
@@ -254,9 +254,11 @@ function postHTML(p,k){
   return `<article class="post${own?' own':''}">${p.to?`<p class="to">To. ${esc(p.to)}</p>`:''}<p class="txt">${esc(p.text)}</p><div class="meta"><span>${tags}${ago(p.createdAt)}${p.editedAt?'<span class="edited">(수정됨)</span>':''}</span>${btns}</div></article>`;
 }
 function renderBoard(k){
-  const n=Object.keys(S.people[k]).length;
-  $('#n-'+k).textContent=n;
-  $('#m-'+k).style.display=S.uid&&S.people[k][S.uid]?'block':'none';
+  const np=S.pub[k].length, nv=Object.keys(S.stubs[k]).length;
+  $('#n-'+k).textContent=np+nv;
+  $('#nb-'+k).textContent=`공개 ${np}개 · 비공개 ${nv}개 (비공개 글은 진행자만 봐요)`;
+  const mine=Object.keys(S.mine[k]||{}).length+Object.keys(S.mine[k+'Public']||{}).length;
+  $('#m-'+k).style.display=mine?'block':'none';
   if(!S.ready) return;
   const word=k==='qna'?'질문':'칭찬';
   const pub=S.pub[k].map(p=>({...p,node:k+'Public',pub:true}));
@@ -280,7 +282,8 @@ $$('form.compose[data-kind]').forEach(f=>{
     const node=isPub?k+'Public':k;
     const key=F.push(F.ref(db,node)).key;
     try{
-      await F.update(F.ref(db),{[node+'/'+key]:d, ['respondents/'+k+'/'+S.uid]:true, ['mine/'+S.uid+'/'+node+'/'+key]:true});
+      const upd={[node+'/'+key]:d, ['mine/'+S.uid+'/'+node+'/'+key]:true}; if(!isPub) upd['stubs/'+k+'/'+key]=true;
+      await F.update(F.ref(db),upd);
       ta.value=''; $('#c-'+k).textContent=0; if(k==='praise')$('#to-praise').value='';
       toast(isPub?'공개로 등록됐어요':'진행자에게만 전달됐어요');
     }catch(err){toast(errMsg(err))} finally{btn.disabled=false}
@@ -393,6 +396,7 @@ document.addEventListener('click',async e=>{
   const k=b.dataset.del, id=b.dataset.id;
   const upd={[k+'/'+id]:null}; if(k==='events') upd['eventPhotos/'+id]=null;
   if(isMine(k,id)) upd['mine/'+S.uid+'/'+k+'/'+id]=null;
+  if(k==='qna'||k==='praise') upd['stubs/'+k+'/'+id]=null;
   try{await F.update(F.ref(db),upd); toast('삭제했어요')}catch(err){toast(errMsg(err))}
 });
 
@@ -425,8 +429,8 @@ function watchMine(){
 }
 function renderHome(){
   if(!S.ready) return;
-  $('#h-qna').textContent=Object.keys(S.people.qna).length+'명 참여';
-  $('#h-praise').textContent=Object.keys(S.people.praise).length+'명 참여';
+  $('#h-qna').textContent='질문 '+(S.pub.qna.length+Object.keys(S.stubs.qna).length)+'개';
+  $('#h-praise').textContent='칭찬 '+(S.pub.praise.length+Object.keys(S.stubs.praise).length)+'개';
   $('#h-events').textContent='사진 '+S.events.length+'개 공유됨';
 }
 function renderAll(){BOARDS.forEach(renderBoard); renderEvents(); renderHome()}
@@ -457,7 +461,7 @@ function renderAdmin(){
   const timer=setTimeout(()=>{if(!S.ready) banner('연결이 느려요. 잠시만 기다려 주세요.')},10000);
   const pending=new Set(['qna','praise','qnaPublic','praisePublic','events']);
   const done=key=>{pending.delete(key); if(!pending.size&&!S.ready){S.ready=true; clearTimeout(timer); if($('#banner').textContent.startsWith('연결이')) banner('')} renderAll()};
-  BOARDS.forEach(k=>F.onValue(F.ref(db,'respondents/'+k),s=>{S.people[k]=s.val()||{}; done(k)},fail));
+  BOARDS.forEach(k=>F.onValue(F.ref(db,'stubs/'+k),s=>{S.stubs[k]=s.val()||{}; done(k)},fail));
   BOARDS.forEach(k=>F.onValue(F.query(F.ref(db,k+'Public'),F.orderByChild('createdAt'),F.limitToLast(500)),s=>{
     const arr=[]; s.forEach(c=>{const x=c.val()||{}; arr.push({id:c.key, text:x.text, to:x.to, editedAt:x.editedAt, createdAt:typeof x.createdAt==='number'?x.createdAt:Date.now()})});
     S.pub[k]=arr.reverse(); done(k+'Public');
