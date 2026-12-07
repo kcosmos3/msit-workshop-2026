@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>1차관실 워크숍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Schibsted+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b0d);--ink:light-dark(#1a1214,#f6ecee);--sub:light-dark(#6b5d60,#c4adb1);--pri:#c8202f;--prid:light-dark(#b01c2a,#ff7f8a);--pink:light-dark(#ffe1e5,#451c23);--pinkink:light-dark(#6b1a24,#ffd9de);--card:light-dark(#f8f2f3,#24131a);--line:light-dark(#ecdfe1,#3d242a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.num{font-family:"Schibsted Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--pri);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,18px) 18px;display:flex;align-items:end;justify-content:space-between;gap:12px}
+header h1{margin:0;font-size:22px;font-weight:900;line-height:1.2}
+header h1 a{color:inherit;text-decoration:none}
+header p{margin:2px 0 0;font-size:13px;opacity:.92}
+header .yr{font:800 34px/1 "Schibsted Grotesk",sans-serif;opacity:.95}
+main{max-width:720px;margin:0 auto;padding:0 max(4vw,14px)}
+.view h2{font-size:clamp(24px,6vw,32px);line-height:1.15;margin:26px 0 6px;font-weight:900;text-wrap:balance}
+.lede{margin:0 0 18px;color:var(--sub);font-size:15px}
+.cards{display:grid;gap:12px;margin-top:4px}
+.card{display:grid;grid-template-columns:56px minmax(0,1fr) 20px;align-items:center;gap:14px;padding:18px 16px;border-radius:18px;background:var(--card);color:var(--ink);text-decoration:none;border:1.5px solid transparent;transition:border-color .15s,transform .15s;animation:in .4s ease both}
+.card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.1s}
+.card:hover,.card:focus-visible{border-color:var(--pri)}.card:active{transform:scale(.98)}
+.card .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--pri);color:#fff}
+.card.p .ic{background:var(--pink);color:var(--pinkink)}
+.card .ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card b{display:block;font-size:18px;line-height:1.3;font-weight:900}
+.card small{display:block;font-size:14px;color:var(--sub);margin-top:2px}
+.card em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;margin-top:8px;padding:2px 10px;border-radius:999px;background:var(--bg);color:var(--prid)}
+.card .ar{width:20px;height:20px;fill:none;stroke:var(--sub);stroke-width:2}
+.tally{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.tally .big{font:800 48px/1 "Schibsted Grotesk",sans-serif;color:var(--prid)}
+.tally p{margin:0;font-size:15px;line-height:1.45}
+.tally p b{display:block;font-size:17px}
+.mine{display:none;margin:10px 0 0;font-size:14px;font-weight:700;color:var(--prid)}
+.compose{background:var(--pink);color:var(--pinkink);border-radius:18px;padding:16px}
+.compose label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.compose input,.compose textarea{width:100%;font:16px/1.5 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid transparent;border-radius:12px;padding:12px 14px}
+.compose textarea{min-height:120px;resize:vertical}
+.compose input{margin-bottom:12px}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible,.pick:focus-within{outline:3px solid var(--pri);outline-offset:2px}
+.compose .pick{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border:2px dashed color-mix(in srgb,var(--pinkink) 45%,transparent);border-radius:14px;background:var(--bg);color:var(--sub);cursor:pointer;overflow:hidden;margin-bottom:12px;text-align:center;font-size:15px;font-weight:700}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.pick svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 6px}
+.pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pick.has{border-style:solid}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.hint{font-size:13px}
+.btn{appearance:none;border:0;border-radius:12px;min-height:46px;padding:0 20px;font:700 16px "Noto Sans KR",sans-serif;background:var(--ink);color:var(--bg);cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.pri{background:var(--pri);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;margin:28px 0 12px;gap:8px}
+.bar h3{margin:0;font-size:17px}
+.post{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.post .to{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--prid)}
+.post .txt{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--sub)}
+.meta span{margin-right:auto}
+.del{border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:999px;min-height:36px;padding:0 12px;font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.del[data-armed]{color:#fff;background:#b3121f;border-color:#b3121f}
+.empty{color:var(--sub);text-align:center;padding:28px 0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.ev{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;animation:in .35s ease}
+.ev .ph{display:block;width:100%;aspect-ratio:4/3;border:0;padding:0;background:var(--line);cursor:zoom-in}
+.ev .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ev .bd{padding:12px 16px 14px}
+.dept{display:inline-block;background:var(--pri);color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:3px 12px}
+.ev p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.note{background:var(--card);border-radius:14px;padding:14px 16px;color:var(--sub);font-size:14px}
+.foot{text-align:center;margin:36px 0 10px}.foot a{color:var(--sub);font-size:13px}
+#banner{display:none;background:var(--pink);color:var(--pinkink);padding:12px max(5vw,18px);font-size:14px}
+#lb{position:fixed;inset:0;z-index:20;background:rgb(10 4 6/.94);color:#fff;display:none;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))}
+#lb.open{display:flex}
+#lb .top{display:flex;justify-content:flex-end}
+#lb .x{width:48px;height:48px;border-radius:50%;border:0;background:rgb(255 255 255/.14);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+#lb figure{flex:1;margin:0;display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:0}
+#lb img{max-width:100%;max-height:72vh;object-fit:contain;margin:0 auto;border-radius:8px}
+#lb figcaption{max-width:640px;margin:0 auto;width:100%;font-size:15px}
+#lb figcaption p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;color:var(--sub);text-decoration:none;font-size:12px;font-weight:500;text-align:center;line-height:1.2;padding:4px}
+nav a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav a[aria-current=page]{color:var(--prid);font-weight:700}
+body.home nav{display:none}body.home{padding-bottom:env(safe-area-inset-bottom)}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div><h1><a href="#home" aria-label="처음 화면으로">1차관실 워크숍</a></h1><p>함께 묻고, 나누고, 칭찬해요</p></div><span class="yr">2026</span></header>
+<div id="banner"></div>
+<main>
+<section class="view" id="v-home">
+  <h2>오늘 함께할 세 가지 코너</h2>
+  <p class="lede">참여하고 싶은 코너를 눌러 주세요.</p>
+  <div class="cards">
+    <a class="card" href="#ask"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.5a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4M12 14.6v.1"/></svg></span><span><b>자룡님께 질문하기</b><small>궁금한 것을 익명으로 물어보세요</small><em id="h-qna">익명 질문</em></span><svg class="ar" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a class="card" href="#events"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><span><b>2026년 주요 이벤트</b><small>우리 과의 올해 순간을 사진으로 나눠요</small><em id="h-events">사진 게시판</em></span><svg class="ar" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+    <a class="card p" href="#praise"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><span><b>칭찬합시다</b><small>동료에게 고마운 마음을 전해 주세요</small><em id="h-praise">익명 칭찬</em></span><svg class="ar" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+</section>
+
+<section class="view" id="v-ask" hidden>
+  <h2>자룡님께 궁금한 것을 물어보세요</h2>
+  <p class="lede">무엇이든 편하게 남겨 주세요. 작성자 정보는 저장되지 않고, 남긴 글은 진행자만 볼 수 있습니다.</p>
+  <div class="tally"><span class="big num" id="n-qna">0</span><p><b>명이 질문을 남겼어요</b>다른 참가자에게는 글 내용이 보이지 않아요</p></div>
+  <form class="compose" data-kind="qna">
+    <label for="t-qna">질문</label>
+    <textarea id="t-qna" maxlength="500" placeholder="궁금한 점을 적어 주세요"></textarea>
+    <div class="row"><span class="hint"><span class="num" id="c-qna">0</span>/500</span><button class="btn" type="submit">익명으로 보내기</button></div>
+  </form>
+  <p class="mine" id="m-qna">내 질문이 전달됐어요. 더 보내셔도 됩니다.</p>
+  <div id="adm-qna" hidden>
+    <div class="bar"><h3>받은 질문 <span class="num" id="p-qna">0</span>개 · 진행자 전용</h3></div>
+    <div id="list-qna"></div>
+  </div>
+</section>
+
+<section class="view" id="v-events" hidden>
+  <h2>2026년 1차관실 주요 이벤트</h2>
+  <p class="lede">우리 과의 올해 주요 장면을 사진과 함께 올려 주세요. 올린 사진은 모든 참가자가 함께 봅니다.</p>
+  <form class="compose" id="ev-form">
+    <label for="ev-dept">과 이름</label>
+    <input id="ev-dept" maxlength="30" placeholder="예: 정책총괄과" autocomplete="organization" required>
+    <span class="hint" style="display:block;font-weight:700;margin-bottom:6px">사진</span>
+    <label class="pick" id="ev-pick"><input type="file" id="ev-file" accept="image/*" aria-label="사진 고르기"><span id="ev-ph"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>눌러서 사진 고르기</span></label>
+    <label for="ev-desc">설명</label>
+    <textarea id="ev-desc" maxlength="300" placeholder="어떤 순간이었나요? 언제, 무슨 일이었는지 적어 주세요"></textarea>
+    <div class="row"><span class="hint"><span class="num" id="c-ev">0</span>/300</span><button class="btn pri" type="submit" id="ev-go">올리기</button></div>
+  </form>
+  <div class="bar"><h3>공유된 이벤트 <span class="num" id="n-ev">0</span>개</h3></div>
+  <div class="gal" id="gal"><p class="empty">불러오는 중…</p></div>
+</section>
+
+<section class="view" id="v-praise" hidden>
+  <h2>칭찬합시다</h2>
+  <p class="lede">고마웠던 동료, 멋졌던 순간을 자유롭게 칭찬해 주세요. 작성자 정보는 저장되지 않고, 남긴 글은 진행자만 볼 수 있습니다.</p>
+  <div class="tally"><span class="big num" id="n-praise">0</span><p><b>명이 칭찬을 남겼어요</b>다른 참가자에게는 글 내용이 보이지 않아요</p></div>
+  <form class="compose" data-kind="praise">
+    <label for="to-praise">칭찬할 분 (선택)</label>
+    <input id="to-praise" maxlength="40" placeholder="예: 정책총괄과 김OO 주무관">
+    <label for="t-praise">칭찬 한마디</label>
+    <textarea id="t-praise" maxlength="500" placeholder="어떤 점이 고마웠나요?"></textarea>
+    <div class="row"><span class="hint"><span class="num" id="c-praise">0</span>/500</span><button class="btn" type="submit">익명으로 칭찬하기</button></div>
+  </form>
+  <p class="mine" id="m-praise">내 칭찬이 전달됐어요. 더 보내셔도 됩니다.</p>
+  <div id="adm-praise" hidden>
+    <div class="bar"><h3>받은 칭찬 <span class="num" id="p-praise">0</span>개 · 진행자 전용</h3></div>
+    <div id="list-praise"></div>
+  </div>
+</section>
+
+<section class="view" id="v-admin" hidden>
+  <h2>진행자 로그인</h2>
+  <p class="lede">진행자만 사용합니다. 로그인하면 받은 질문·칭찬을 읽고, 부적절한 글과 사진을 삭제할 수 있습니다.</p>
+  <form class="compose" id="login">
+    <label for="em">이메일</label><input id="em" type="email" autocomplete="username" required>
+    <label for="pw">비밀번호</label><input id="pw" type="password" autocomplete="current-password" required>
+    <div class="row"><span></span><button class="btn" type="submit">로그인</button></div>
+  </form>
+  <div id="logged" hidden><p class="note" id="who"></p><button class="btn" id="logout" type="button">로그아웃</button></div>
+</section>
+<p class="foot"><a href="#admin">진행자 로그인</a></p>
+</main>
+
+<nav>
+  <a href="#ask" data-t="ask"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.5a2 2 0 1 1 2.6 1.9c-.4.2-.6.5-.6.9v.4M12 14.6v.1"/></svg>질문하기</a>
+  <a href="#events" data-t="events"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>주요 이벤트</a>
+  <a href="#praise" data-t="praise"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>칭찬합시다</a>
+</nav>
+<div id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <div class="top"><button class="x" type="button" id="lb-x" aria-label="닫기">×</button></div>
+  <figure><img id="lb-img" alt=""><figcaption><span class="dept" id="lb-dept"></span><p id="lb-desc"></p></figcaption></figure>
+</div>
+<div id="toast" role="status"></div>
+
+<script type="module">
+/* ===== 설정: apiKey와 appId만 README.md 3단계에서 복사해 넣으면 됩니다 ===== */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCrrqRg3yv-et0XeqNZpcmEXwL2Ys7vmY0",
+  authDomain: "msit-workshop-2026.firebaseapp.com",
+  databaseURL: "https://msit-workshop-2026-default-rtdb.firebaseio.com",
+  projectId: "msit-workshop-2026",
+  appId: "1:765099235878:web:4a9b14a59709d1bb3e24e7"
+};
+/* 진행자 이메일 (database.rules.json에도 같은 주소를 적어야 합니다) */
+const ADMIN_EMAILS = ["kcosmos3@gmail.com"];
+/* ================================================================ */
+
+const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TABS = ['home','ask','events','praise','admin'];
+const BOARDS = ['qna','praise'];
+const S = {ready:false, uid:null, mod:false, email:'', people:{qna:{},praise:{}}, posts:{qna:[],praise:[]}, events:[], photo:null};
+let F, db, auth;
+const subs = {posts:{}};
+
+let tt; const toast = m => {const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2400)};
+const banner = m => {const b=$('#banner'); b.textContent=m; b.style.display=m?'block':'none'};
+const denied = e => /permission/i.test((e&&(e.code||''))+' '+(e&&(e.message||'')));
+const errMsg = e => denied(e) ? '권한이 없어요. 내용을 확인해 주세요.' : '잠시 후 다시 시도해 주세요.';
+const ago = ms => {if(!ms)return''; const s=(Date.now()-ms)/1000; if(s<60)return'방금'; if(s<3600)return Math.floor(s/60)+'분 전'; if(s<86400)return Math.floor(s/3600)+'시간 전'; const d=new Date(ms); return (d.getMonth()+1)+'/'+d.getDate()};
+const safeImg = u => typeof u==='string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u) ? u : '';
+
+function route(){const h=location.hash.slice(1); const t=TABS.includes(h)?h:'home'; document.body.classList.toggle('home',t==='home'); $$('.view').forEach(v=>v.hidden=v.id!=='v-'+t); $$('nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.t===t?'page':'false'))}
+addEventListener('hashchange',()=>{route(); scrollTo(0,0)}); route();
+
+/* ---------- 질문·칭찬: 참가자는 응답 인원만, 진행자는 내용까지 ---------- */
+function renderBoard(k){
+  const n=Object.keys(S.people[k]).length;
+  $('#n-'+k).textContent=n;
+  $('#m-'+k).style.display=S.uid&&S.people[k][S.uid]?'block':'none';
+  $('#adm-'+k).hidden=!S.mod;
+  if(!S.mod) return;
+  const arr=S.posts[k];
+  $('#p-'+k).textContent=arr.length;
+  $('#list-'+k).innerHTML=!arr.length?'<p class="empty">아직 받은 글이 없어요.</p>':arr.map(p=>`<article class="post">${p.to?`<p class="to">To. ${esc(p.to)}</p>`:''}<p class="txt">${esc(p.text)}</p><div class="meta"><span>${ago(p.createdAt)}</span><button type="button" class="del" data-del="${k}" data-id="${esc(p.id)}">삭제</button></div></article>`).join('');
+}
+$$('form.compose[data-kind]').forEach(f=>{
+  const k=f.dataset.kind, ta=$('#t-'+k);
+  ta.addEventListener('input',()=>$('#c-'+k).textContent=ta.value.length);
+  f.addEventListener('submit',async e=>{
+    e.preventDefault(); const text=ta.value.trim(); if(!text) return toast('내용을 입력해 주세요');
+    if(!db||!S.uid) return toast('연결 중이에요. 잠시 후 다시 눌러 주세요');
+    const btn=f.querySelector('button[type=submit]'); btn.disabled=true;
+    const d={text:text.slice(0,500), createdAt:F.serverTimestamp()};
+    if(k==='praise'){const to=$('#to-praise').value.trim().slice(0,40); if(to) d.to=to}
+    const key=F.push(F.ref(db,k)).key;
+    try{
+      await F.update(F.ref(db),{[k+'/'+key]:d, ['respondents/'+k+'/'+S.uid]:true});
+      ta.value=''; $('#c-'+k).textContent=0; if(k==='praise')$('#to-praise').value='';
+      toast('익명으로 전달됐어요');
+    }catch(err){toast(errMsg(err))} finally{btn.disabled=false}
+  });
+});
+
+/* ---------- 주요 이벤트: 사진 게시판 ---------- */
+function shrink(file,max,q){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file), img=new Image();
+    img.onload=()=>{
+      const r=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+      const w=Math.round(img.naturalWidth*r), h=Math.round(img.naturalHeight*r);
+      const c=document.createElement('canvas'); c.width=w; c.height=h;
+      const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(img,0,0,w,h);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg',q));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url); rej(new Error('decode'))};
+    img.src=url;
+  });
+}
+$('#ev-file').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0]; if(!f) return;
+  const pick=$('#ev-pick'), ph=$('#ev-ph');
+  ph.textContent='사진 준비 중…';
+  try{
+    let full=await shrink(f,1280,0.78); if(full.length>600000) full=await shrink(f,1024,0.68);
+    const thumb=await shrink(f,480,0.7);
+    S.photo={full,thumb};
+    ph.innerHTML=''; const im=new Image(); im.alt='고른 사진 미리보기'; im.src=thumb; ph.appendChild(im); pick.classList.add('has');
+  }catch(err){
+    S.photo=null; pick.classList.remove('has');
+    ph.innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>눌러서 사진 고르기';
+    toast('이 사진은 열 수 없어요. JPG나 PNG로 다시 골라 주세요');
+  }
+});
+$('#ev-desc').addEventListener('input',e=>$('#c-ev').textContent=e.target.value.length);
+$('#ev-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const dept=$('#ev-dept').value.trim(), desc=$('#ev-desc').value.trim();
+  if(!dept) return toast('과 이름을 적어 주세요');
+  if(!S.photo) return toast('사진을 골라 주세요');
+  if(!db||!S.uid) return toast('연결 중이에요. 잠시 후 다시 눌러 주세요');
+  const btn=$('#ev-go'); btn.disabled=true; btn.textContent='올리는 중…';
+  const key=F.push(F.ref(db,'events')).key;
+  try{
+    await F.update(F.ref(db),{
+      ['events/'+key]:{dept:dept.slice(0,30), desc:desc.slice(0,300), thumb:S.photo.thumb, createdAt:F.serverTimestamp()},
+      ['eventPhotos/'+key]:S.photo.full
+    });
+    S.photo=null; $('#ev-form').reset(); $('#c-ev').textContent=0; $('#ev-pick').classList.remove('has');
+    $('#ev-ph').innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>눌러서 사진 고르기';
+    try{localStorage.setItem('ev-dept',dept)}catch(_){}
+    $('#ev-dept').value=dept;
+    toast('사진을 공유했어요');
+  }catch(err){toast(errMsg(err))} finally{btn.disabled=false; btn.textContent='올리기'}
+});
+try{const d=localStorage.getItem('ev-dept'); if(d) $('#ev-dept').value=d}catch(_){}
+function renderEvents(){
+  $('#n-ev').textContent=S.events.length;
+  if(!S.ready) return;
+  const g=$('#gal');
+  if(!S.events.length){g.innerHTML='<p class="empty">아직 공유된 사진이 없어요. 첫 번째로 올려 주세요.</p>'; return}
+  g.innerHTML=S.events.map(v=>`<article class="ev"><button type="button" class="ph" data-open="${esc(v.id)}" aria-label="${esc(v.dept)} 사진 크게 보기"><img src="${safeImg(v.thumb)}" alt="${esc(v.dept)} 주요 이벤트 사진" loading="lazy"></button><div class="bd"><span class="dept">${esc(v.dept)}</span>${v.desc?`<p>${esc(v.desc)}</p>`:''}<div class="meta"><span>${ago(v.createdAt)}</span>${S.mod?`<button type="button" class="del" data-del="events" data-id="${esc(v.id)}">삭제</button>`:''}</div></div></article>`).join('');
+}
+const lb=$('#lb');
+async function openPhoto(id){
+  const v=S.events.find(x=>x.id===id); if(!v) return;
+  $('#lb-img').src=safeImg(v.thumb); $('#lb-img').alt=v.dept+' 주요 이벤트 사진';
+  $('#lb-dept').textContent=v.dept; $('#lb-desc').textContent=v.desc||'';
+  lb.classList.add('open'); $('#lb-x').focus();
+  try{const s=await F.get(F.ref(db,'eventPhotos/'+id)); const u=safeImg(s.val()); if(u&&lb.classList.contains('open')) $('#lb-img').src=u}catch(_){}
+}
+const closePhoto=()=>{lb.classList.remove('open'); $('#lb-img').removeAttribute('src')};
+$('#lb-x').addEventListener('click',closePhoto);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE') closePhoto()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open')) closePhoto()});
+
+/* ---------- 공통 클릭: 사진 열기, 진행자 삭제 ---------- */
+document.addEventListener('click',async e=>{
+  const o=e.target.closest('[data-open]'); if(o){openPhoto(o.dataset.open); return}
+  const b=e.target.closest('[data-del]'); if(!b) return;
+  if(!b.dataset.armed){b.dataset.armed='1'; b.textContent='한 번 더 누르면 삭제'; setTimeout(()=>{if(b.isConnected){delete b.dataset.armed; b.textContent='삭제'}},3000); return}
+  const k=b.dataset.del, id=b.dataset.id;
+  const upd={[k+'/'+id]:null}; if(k==='events') upd['eventPhotos/'+id]=null;
+  try{await F.update(F.ref(db),upd); toast('삭제했어요')}catch(err){toast(errMsg(err))}
+});
+
+/* ---------- 구독 관리 ---------- */
+function syncSubs(){
+  for(const k of BOARDS){
+    if(S.mod&&!subs.posts[k]) subs.posts[k]=F.onValue(F.query(F.ref(db,k),F.orderByChild('createdAt'),F.limitToLast(500)),s=>{
+      const arr=[]; s.forEach(c=>{const x=c.val()||{}; arr.push({id:c.key, text:x.text, to:x.to, createdAt:typeof x.createdAt==='number'?x.createdAt:Date.now()})});
+      S.posts[k]=arr.reverse(); renderBoard(k);
+    },fail);
+    else if(!S.mod&&subs.posts[k]){subs.posts[k](); delete subs.posts[k]; S.posts[k]=[]}
+  }
+}
+function renderHome(){
+  if(!S.ready) return;
+  $('#h-qna').textContent=Object.keys(S.people.qna).length+'명 참여';
+  $('#h-praise').textContent=Object.keys(S.people.praise).length+'명 참여';
+  $('#h-events').textContent='사진 '+S.events.length+'개 공유됨';
+}
+function renderAll(){BOARDS.forEach(renderBoard); renderEvents(); renderHome()}
+setInterval(()=>{if(S.ready) renderAll()},60000);
+function fail(e){console.error(e); banner(denied(e)?'데이터 읽기 권한이 없어요. 보안 규칙(database.rules.json)을 확인해 주세요.':'데이터를 불러오지 못했어요. 새로고침해 주세요.')}
+
+/* ---------- 진행자 로그인 ---------- */
+$('#login').addEventListener('submit',async e=>{
+  e.preventDefault(); if(!auth) return;
+  try{await F.signInWithEmailAndPassword(auth,$('#em').value.trim(),$('#pw').value); $('#pw').value=''; toast('로그인했어요')}
+  catch(err){toast('이메일 또는 비밀번호를 확인해 주세요')}
+});
+$('#logout').addEventListener('click',()=>F.signOut(auth));
+function renderAdmin(){
+  const signed=S.email!=='';
+  $('#login').hidden=signed; $('#logged').hidden=!signed;
+  $('#who').textContent=signed?(S.mod?S.email+' 계정으로 진행자 모드입니다.':S.email+' 계정은 진행자 목록에 없어요.'):'';
+}
+
+/* ---------- 연결 ---------- */
+(async()=>{
+  if(FIREBASE_CONFIG.apiKey.startsWith('YOUR')){banner('Firebase 설정값이 아직 입력되지 않았어요. README.md를 참고해 주세요.'); $('#gal').innerHTML='<p class="empty">설정이 필요해요</p>'; return}
+  try{
+    const [app,au,rd]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-auth.js'),import(SDK+'firebase-database.js')]);
+    F={...au,...rd}; const a=app.initializeApp(FIREBASE_CONFIG);
+    auth=au.getAuth(a); db=rd.getDatabase(a);
+  }catch(e){console.error(e); banner('서버에 연결하지 못했어요. 네트워크를 확인하고 새로고침해 주세요.'); return}
+  const timer=setTimeout(()=>{if(!S.ready) banner('연결이 느려요. 잠시만 기다려 주세요.')},10000);
+  const pending=new Set(['qna','praise','events']);
+  const done=key=>{pending.delete(key); if(!pending.size&&!S.ready){S.ready=true; clearTimeout(timer); if($('#banner').textContent.startsWith('연결이')) banner('')} renderAll()};
+  BOARDS.forEach(k=>F.onValue(F.ref(db,'respondents/'+k),s=>{S.people[k]=s.val()||{}; done(k)},fail));
+  F.onValue(F.query(F.ref(db,'events'),F.orderByChild('createdAt'),F.limitToLast(300)),s=>{
+    const arr=[]; s.forEach(c=>{const x=c.val()||{}; arr.push({id:c.key, dept:String(x.dept||''), desc:String(x.desc||''), thumb:x.thumb, createdAt:typeof x.createdAt==='number'?x.createdAt:Date.now()})});
+    S.events=arr.reverse(); done('events');
+  },fail);
+  F.onAuthStateChanged(auth,u=>{
+    if(!u){S.uid=null; S.mod=false; S.email=''; F.signInAnonymously(auth).catch(err=>{console.error(err); banner('익명 접속에 실패했어요. 새로고침해 주세요.')}); renderAdmin(); syncSubs(); return}
+    S.uid=u.uid; S.email=u.isAnonymous?'':(u.email||''); S.mod=!u.isAnonymous&&ADMIN_EMAILS.includes(u.email);
+    syncSubs(); renderAdmin(); renderAll();
+  });
+})();
+</script>
+</body>
+</html>
