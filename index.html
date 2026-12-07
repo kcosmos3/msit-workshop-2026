@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Schibsted+Grotesk:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170b0d);--ink:light-dark(#1a1214,#f6ecee);--sub:light-dark(#6b5d60,#c4adb1);--pri:#c8202f;--prid:light-dark(#b01c2a,#ff7f8a);--pink:light-dark(#ffe1e5,#451c23);--pinkink:light-dark(#6b1a24,#ffd9de);--card:light-dark(#f8f2f3,#24131a);--line:light-dark(#ecdfe1,#3d242a)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#13201a,#e8f3ec);--sub:light-dark(#566a5f,#a9c2b4);--pri:#17603a;--prid:light-dark(#145533,#7fd49e);--pink:light-dark(#e2f1e7,#15301f);--pinkink:light-dark(#123d26,#cdeed8);--card:light-dark(#f1f6f2,#0f2219);--line:light-dark(#d9e7de,#1f3d2c)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .num{font-family:"Schibsted Grotesk","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
@@ -43,6 +43,12 @@ main{max-width:720px;margin:0 auto;padding:0 max(4vw,14px)}
 .vhint{font-size:13px;margin:6px 2px 0}
 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;margin-right:6px;background:var(--pink);color:var(--pinkink)}
 .tag.pub{background:var(--pri);color:#fff}
+.tag.me{background:var(--ink);color:var(--bg)}
+.post.own,.ev.own{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--pri) 55%,transparent)}
+.edit input,.edit textarea{width:100%;font:16px/1.5 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.edit textarea{min-height:110px;resize:vertical}
+.edit .row{justify-content:flex-end;margin-top:2px}
+.edited{font-size:12px;color:var(--sub);margin-left:4px}
 .mine{display:none;margin:10px 0 0;font-size:14px;font-weight:700;color:var(--prid)}
 .compose{background:var(--pink);color:var(--pinkink);border-radius:18px;padding:16px}
 .compose label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
@@ -66,7 +72,7 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible,.pick:focus-with
 .post .to{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--prid)}
 .post .txt{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .meta{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--sub)}
-.meta span{margin-right:auto}
+.meta>span{margin-right:auto}
 .del{border:1px solid var(--line);background:var(--bg);color:var(--sub);border-radius:999px;min-height:36px;padding:0 12px;font:500 14px "Noto Sans KR",sans-serif;cursor:pointer}
 .del[data-armed]{color:#fff;background:#b3121f;border-color:#b3121f}
 .empty{color:var(--sub);text-align:center;padding:28px 0}
@@ -80,7 +86,7 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible,.pick:focus-with
 .note{background:var(--card);border-radius:14px;padding:14px 16px;color:var(--sub);font-size:14px}
 .foot{text-align:center;margin:36px 0 10px}.foot a{color:var(--sub);font-size:13px}
 #banner{display:none;background:var(--pink);color:var(--pinkink);padding:12px max(5vw,18px);font-size:14px}
-#lb{position:fixed;inset:0;z-index:20;background:rgb(10 4 6/.94);color:#fff;display:none;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))}
+#lb{position:fixed;inset:0;z-index:20;background:rgb(4 12 8/.94);color:#fff;display:none;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))}
 #lb.open{display:flex}
 #lb .top{display:flex;justify-content:flex-end}
 #lb .x{width:48px;height:48px;border-radius:50%;border:0;background:rgb(255 255 255/.14);color:#fff;font-size:26px;line-height:1;cursor:pointer}
@@ -122,7 +128,7 @@ body.home nav{display:none}body.home{padding-bottom:env(safe-area-inset-bottom)}
     <textarea id="t-qna" maxlength="500" placeholder="궁금한 점을 적어 주세요"></textarea>
     <div class="vis" role="radiogroup" aria-label="공개 여부"><label><input type="radio" name="vis-qna" value="pub" checked>공개</label><label><input type="radio" name="vis-qna" value="priv">비공개</label></div>
     <p class="vhint" id="vh-qna">모든 참가자가 이 질문을 볼 수 있어요</p>
-    <div class="row"><span class="hint"><span class="num" id="c-qna">0</span>/500</span><button class="btn" type="submit">익명으로 보내기</button></div>
+    <div class="row"><span class="hint"><span class="num" id="c-qna">0</span>/500</span><button class="btn" type="submit">보내기</button></div>
   </form>
   <p class="mine" id="m-qna">내 질문이 전달됐어요. 더 보내셔도 됩니다.</p>
   <div class="bar"><h3 id="lt-qna">공개 질문 <span class="num" id="p-qna">0</span>개</h3></div>
@@ -200,15 +206,28 @@ const FIREBASE_CONFIG = {
 const ADMIN_EMAILS = ["kcosmos3@gmail.com"];
 /* ================================================================ */
 
-const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+/* Firebase SDK: 한 곳이 막히면 다음 주소에서 받아 옵니다 */
+const SDK_SOURCES = [
+  n => 'https://www.gstatic.com/firebasejs/10.12.2/firebase-'+n+'.js',
+  n => 'https://cdn.jsdelivr.net/npm/firebase@10.12.2/'+n+'/+esm',
+  n => 'https://esm.sh/firebase@10.12.2/'+n
+];
+async function loadSDK(){
+  let last;
+  for(const u of SDK_SOURCES){
+    try{ return await Promise.all(['app','auth','database'].map(n=>import(u(n)))) }
+    catch(e){ last=e; console.warn('Firebase SDK 불러오기 실패, 다음 주소 시도:', u('app')) }
+  }
+  throw last;
+}
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TABS = ['home','ask','events','praise','admin'];
 const BOARDS = ['qna','praise'];
-const S = {ready:false, uid:null, mod:false, email:'', people:{qna:{},praise:{}}, posts:{qna:[],praise:[]}, pub:{qna:[],praise:[]}, events:[], photo:null};
+const S = {ready:false, uid:null, mod:false, email:'', people:{qna:{},praise:{}}, posts:{qna:[],praise:[]}, pub:{qna:[],praise:[]}, mine:{}, myPriv:{qna:{},praise:{}}, edit:null, events:[], photo:null};
 let F, db, auth;
-const subs = {posts:{}};
+const subs = {posts:{}, mine:null, priv:{}};
 
 let tt; const toast = m => {const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('show'),2400)};
 const banner = m => {const b=$('#banner'); b.textContent=m; b.style.display=m?'block':'none'};
@@ -221,6 +240,19 @@ function route(){const h=location.hash.slice(1); const t=TABS.includes(h)?h:'hom
 addEventListener('hashchange',()=>{route(); scrollTo(0,0)}); route();
 
 /* ---------- 질문·칭찬: 참가자는 응답 인원만, 진행자는 내용까지 ---------- */
+const isMine=(node,id)=>!!(S.mine[node]&&S.mine[node][id]);
+function keepEdit(box,html){
+  const ed=box.querySelector('.edit'); const vals=ed?[...ed.querySelectorAll('input,textarea')].map(x=>x.value):null;
+  box.innerHTML=html;
+  if(vals){const n=box.querySelector('.edit'); if(n) [...n.querySelectorAll('input,textarea')].forEach((x,i)=>{if(vals[i]!=null) x.value=vals[i]})}
+}
+function postHTML(p,k){
+  const own=isMine(p.node,p.id), key=p.node+'/'+p.id;
+  if(S.edit===key) return `<article class="post own"><div class="edit">${k==='praise'?`<input class="ed-to" maxlength="40" value="${esc(p.to||'')}" placeholder="칭찬할 분 (선택)" aria-label="칭찬할 분">`:''}<textarea class="ed-text" maxlength="500" aria-label="내용 수정">${esc(p.text)}</textarea><div class="row"><button type="button" class="del" data-cancel>취소</button><button type="button" class="btn pri" data-save="${esc(key)}">저장</button></div></div></article>`;
+  const tags=(own?'<span class="tag me">내 글</span>':'')+((S.mod||own)?`<span class="tag${p.pub?' pub':''}">${p.pub?'공개':'비공개'}</span>`:'');
+  const btns=(own?`<button type="button" class="del" data-edit="${esc(key)}">수정</button>`:'')+((own||S.mod)?`<button type="button" class="del" data-del="${p.node}" data-id="${esc(p.id)}">삭제</button>`:'');
+  return `<article class="post${own?' own':''}">${p.to?`<p class="to">To. ${esc(p.to)}</p>`:''}<p class="txt">${esc(p.text)}</p><div class="meta"><span>${tags}${ago(p.createdAt)}${p.editedAt?'<span class="edited">(수정됨)</span>':''}</span>${btns}</div></article>`;
+}
 function renderBoard(k){
   const n=Object.keys(S.people[k]).length;
   $('#n-'+k).textContent=n;
@@ -228,9 +260,10 @@ function renderBoard(k){
   if(!S.ready) return;
   const word=k==='qna'?'질문':'칭찬';
   const pub=S.pub[k].map(p=>({...p,node:k+'Public',pub:true}));
-  const arr=S.mod?pub.concat(S.posts[k].map(p=>({...p,node:k,pub:false}))).sort((a,b)=>b.createdAt-a.createdAt):pub;
-  $('#lt-'+k).innerHTML=S.mod?`받은 ${word} 전체 <span class="num">${arr.length}</span>개 · 진행자 화면`:`공개 ${word} <span class="num">${arr.length}</span>개`;
-  $('#list-'+k).innerHTML=!arr.length?`<p class="empty">아직 공개된 ${word}이 없어요.</p>`:arr.map(p=>`<article class="post">${p.to?`<p class="to">To. ${esc(p.to)}</p>`:''}<p class="txt">${esc(p.text)}</p><div class="meta"><span>${S.mod?`<span class="tag${p.pub?' pub':''}">${p.pub?'공개':'비공개'}</span>`:''}${ago(p.createdAt)}</span>${S.mod?`<button type="button" class="del" data-del="${p.node}" data-id="${esc(p.id)}">삭제</button>`:''}</div></article>`).join('');
+  const priv=(S.mod?S.posts[k]:Object.values(S.myPriv[k])).map(p=>({...p,node:k,pub:false}));
+  const arr=pub.concat(priv).sort((a,b)=>b.createdAt-a.createdAt);
+  $('#lt-'+k).innerHTML=S.mod?`받은 ${word} 전체 <span class="num">${arr.length}</span>개 · 진행자 화면`:`공개 ${word} <span class="num">${pub.length}</span>개${priv.length?` · 내 비공개 ${word} <span class="num">${priv.length}</span>개`:''}`;
+  keepEdit($('#list-'+k), !arr.length?`<p class="empty">아직 공개된 ${word}이 없어요.</p>`:arr.map(p=>postHTML(p,k)).join(''));
 }
 $$('form.compose[data-kind]').forEach(f=>{
   const k=f.dataset.kind, ta=$('#t-'+k);
@@ -247,7 +280,7 @@ $$('form.compose[data-kind]').forEach(f=>{
     const node=isPub?k+'Public':k;
     const key=F.push(F.ref(db,node)).key;
     try{
-      await F.update(F.ref(db),{[node+'/'+key]:d, ['respondents/'+k+'/'+S.uid]:true});
+      await F.update(F.ref(db),{[node+'/'+key]:d, ['respondents/'+k+'/'+S.uid]:true, ['mine/'+S.uid+'/'+node+'/'+key]:true});
       ta.value=''; $('#c-'+k).textContent=0; if(k==='praise')$('#to-praise').value='';
       toast(isPub?'공개로 등록됐어요':'진행자에게만 전달됐어요');
     }catch(err){toast(errMsg(err))} finally{btn.disabled=false}
@@ -296,7 +329,8 @@ $('#ev-form').addEventListener('submit',async e=>{
   try{
     await F.update(F.ref(db),{
       ['events/'+key]:{dept:dept.slice(0,30), desc:desc.slice(0,300), thumb:S.photo.thumb, createdAt:F.serverTimestamp()},
-      ['eventPhotos/'+key]:S.photo.full
+      ['eventPhotos/'+key]:S.photo.full,
+      ['mine/'+S.uid+'/events/'+key]:true
     });
     S.photo=null; $('#ev-form').reset(); $('#c-ev').textContent=0; $('#ev-pick').classList.remove('has');
     $('#ev-ph').innerHTML='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>눌러서 사진 고르기';
@@ -311,7 +345,13 @@ function renderEvents(){
   if(!S.ready) return;
   const g=$('#gal');
   if(!S.events.length){g.innerHTML='<p class="empty">아직 공유된 사진이 없어요. 첫 번째로 올려 주세요.</p>'; return}
-  g.innerHTML=S.events.map(v=>`<article class="ev"><button type="button" class="ph" data-open="${esc(v.id)}" aria-label="${esc(v.dept)} 사진 크게 보기"><img src="${safeImg(v.thumb)}" alt="${esc(v.dept)} 주요 이벤트 사진" loading="lazy"></button><div class="bd"><span class="dept">${esc(v.dept)}</span>${v.desc?`<p>${esc(v.desc)}</p>`:''}<div class="meta"><span>${ago(v.createdAt)}</span>${S.mod?`<button type="button" class="del" data-del="events" data-id="${esc(v.id)}">삭제</button>`:''}</div></div></article>`).join('');
+  keepEdit(g, S.events.map(v=>{
+    const own=isMine('events',v.id), key='events/'+v.id;
+    const photo=`<button type="button" class="ph" data-open="${esc(v.id)}" aria-label="${esc(v.dept)} 사진 크게 보기"><img src="${safeImg(v.thumb)}" alt="${esc(v.dept)} 주요 이벤트 사진" loading="lazy"></button>`;
+    if(S.edit===key) return `<article class="ev own">${photo}<div class="bd edit"><input class="ed-dept" maxlength="30" value="${esc(v.dept)}" aria-label="과 이름"><textarea class="ed-desc" maxlength="300" aria-label="설명 수정">${esc(v.desc)}</textarea><div class="row"><button type="button" class="del" data-cancel>취소</button><button type="button" class="btn pri" data-save="${esc(key)}">저장</button></div></div></article>`;
+    const btns=(own?`<button type="button" class="del" data-edit="${esc(key)}">수정</button>`:'')+((own||S.mod)?`<button type="button" class="del" data-del="events" data-id="${esc(v.id)}">삭제</button>`:'');
+    return `<article class="ev${own?' own':''}">${photo}<div class="bd"><span class="dept">${esc(v.dept)}</span>${own?' <span class="tag me">내 글</span>':''}${v.desc?`<p>${esc(v.desc)}</p>`:''}<div class="meta"><span>${ago(v.createdAt)}${v.editedAt?'<span class="edited">(수정됨)</span>':''}</span>${btns}</div></div></article>`;
+  }).join(''));
 }
 const lb=$('#lb');
 async function openPhoto(id){
@@ -329,10 +369,30 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contai
 /* ---------- 공통 클릭: 사진 열기, 진행자 삭제 ---------- */
 document.addEventListener('click',async e=>{
   const o=e.target.closest('[data-open]'); if(o){openPhoto(o.dataset.open); return}
+  const ed=e.target.closest('[data-edit]');
+  if(ed){S.edit=ed.dataset.edit; renderAll(); const t=document.querySelector('.edit textarea'); if(t){t.focus(); t.setSelectionRange(t.value.length,t.value.length)} return}
+  if(e.target.closest('[data-cancel]')){S.edit=null; renderAll(); return}
+  const sv=e.target.closest('[data-save]');
+  if(sv){
+    const [node,id]=sv.dataset.save.split('/'), box=sv.closest('.edit'); let patch;
+    if(node==='events'){
+      const dept=box.querySelector('.ed-dept').value.trim(); if(!dept) return toast('과 이름을 적어 주세요');
+      patch={dept:dept.slice(0,30), desc:box.querySelector('.ed-desc').value.trim().slice(0,300)};
+    }else{
+      const text=box.querySelector('.ed-text').value.trim(); if(!text) return toast('내용을 입력해 주세요');
+      patch={text:text.slice(0,500)};
+      const to=box.querySelector('.ed-to'); if(to){const v=to.value.trim().slice(0,40); patch.to=v||null}
+    }
+    patch.editedAt=F.serverTimestamp(); sv.disabled=true;
+    try{await F.update(F.ref(db,node+'/'+id),patch); S.edit=null; renderAll(); toast('수정했어요')}
+    catch(err){toast(errMsg(err)); sv.disabled=false}
+    return;
+  }
   const b=e.target.closest('[data-del]'); if(!b) return;
   if(!b.dataset.armed){b.dataset.armed='1'; b.textContent='한 번 더 누르면 삭제'; setTimeout(()=>{if(b.isConnected){delete b.dataset.armed; b.textContent='삭제'}},3000); return}
   const k=b.dataset.del, id=b.dataset.id;
   const upd={[k+'/'+id]:null}; if(k==='events') upd['eventPhotos/'+id]=null;
+  if(isMine(k,id)) upd['mine/'+S.uid+'/'+k+'/'+id]=null;
   try{await F.update(F.ref(db),upd); toast('삭제했어요')}catch(err){toast(errMsg(err))}
 });
 
@@ -340,11 +400,28 @@ document.addEventListener('click',async e=>{
 function syncSubs(){
   for(const k of BOARDS){
     if(S.mod&&!subs.posts[k]) subs.posts[k]=F.onValue(F.query(F.ref(db,k),F.orderByChild('createdAt'),F.limitToLast(500)),s=>{
-      const arr=[]; s.forEach(c=>{const x=c.val()||{}; arr.push({id:c.key, text:x.text, to:x.to, createdAt:typeof x.createdAt==='number'?x.createdAt:Date.now()})});
+      const arr=[]; s.forEach(c=>{const x=c.val()||{}; arr.push({id:c.key, text:x.text, to:x.to, editedAt:x.editedAt, createdAt:typeof x.createdAt==='number'?x.createdAt:Date.now()})});
       S.posts[k]=arr.reverse(); renderBoard(k);
     },fail);
     else if(!S.mod&&subs.posts[k]){subs.posts[k](); delete subs.posts[k]; S.posts[k]=[]}
   }
+}
+function watchMine(){
+  if(subs.mine){subs.mine(); subs.mine=null}
+  for(const k in subs.priv){subs.priv[k](); delete subs.priv[k]}
+  S.mine={}; S.myPriv={qna:{},praise:{}}; S.edit=null;
+  if(!S.uid) return;
+  subs.mine=F.onValue(F.ref(db,'mine/'+S.uid),s=>{
+    S.mine=s.val()||{};
+    const want=new Set();
+    for(const k of BOARDS) for(const id in (S.mine[k]||{})) want.add(k+'/'+id);
+    for(const key in subs.priv) if(!want.has(key)){subs.priv[key](); delete subs.priv[key]; const [k,id]=key.split('/'); delete S.myPriv[k][id]}
+    for(const key of want) if(!subs.priv[key]){
+      const [k,id]=key.split('/');
+      subs.priv[key]=F.onValue(F.ref(db,key),c=>{const x=c.val(); if(x) S.myPriv[k][id]={id, text:x.text, to:x.to, editedAt:x.editedAt, createdAt:typeof x.createdAt==='number'?x.createdAt:Date.now()}; else delete S.myPriv[k][id]; renderBoard(k)},()=>{});
+    }
+    renderAll();
+  },()=>{});
 }
 function renderHome(){
   if(!S.ready) return;
@@ -373,26 +450,26 @@ function renderAdmin(){
 (async()=>{
   if(FIREBASE_CONFIG.apiKey.startsWith('YOUR')){banner('Firebase 설정값이 아직 입력되지 않았어요. README.md를 참고해 주세요.'); $('#gal').innerHTML='<p class="empty">설정이 필요해요</p>'; return}
   try{
-    const [app,au,rd]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-auth.js'),import(SDK+'firebase-database.js')]);
+    const [app,au,rd]=await loadSDK();
     F={...au,...rd}; const a=app.initializeApp(FIREBASE_CONFIG);
     auth=au.getAuth(a); db=rd.getDatabase(a);
-  }catch(e){console.error(e); banner('서버에 연결하지 못했어요. 네트워크를 확인하고 새로고침해 주세요.'); return}
+  }catch(e){console.error(e); banner('서버에 연결하지 못했어요. 회사·기관 내부망이나 광고 차단 기능이 막고 있을 수 있어요. 휴대폰 데이터(LTE/5G)로 접속해 주세요.'); return}
   const timer=setTimeout(()=>{if(!S.ready) banner('연결이 느려요. 잠시만 기다려 주세요.')},10000);
   const pending=new Set(['qna','praise','qnaPublic','praisePublic','events']);
   const done=key=>{pending.delete(key); if(!pending.size&&!S.ready){S.ready=true; clearTimeout(timer); if($('#banner').textContent.startsWith('연결이')) banner('')} renderAll()};
   BOARDS.forEach(k=>F.onValue(F.ref(db,'respondents/'+k),s=>{S.people[k]=s.val()||{}; done(k)},fail));
   BOARDS.forEach(k=>F.onValue(F.query(F.ref(db,k+'Public'),F.orderByChild('createdAt'),F.limitToLast(500)),s=>{
-    const arr=[]; s.forEach(c=>{const x=c.val()||{}; arr.push({id:c.key, text:x.text, to:x.to, createdAt:typeof x.createdAt==='number'?x.createdAt:Date.now()})});
+    const arr=[]; s.forEach(c=>{const x=c.val()||{}; arr.push({id:c.key, text:x.text, to:x.to, editedAt:x.editedAt, createdAt:typeof x.createdAt==='number'?x.createdAt:Date.now()})});
     S.pub[k]=arr.reverse(); done(k+'Public');
   },fail));
   F.onValue(F.query(F.ref(db,'events'),F.orderByChild('createdAt'),F.limitToLast(300)),s=>{
-    const arr=[]; s.forEach(c=>{const x=c.val()||{}; arr.push({id:c.key, dept:String(x.dept||''), desc:String(x.desc||''), thumb:x.thumb, createdAt:typeof x.createdAt==='number'?x.createdAt:Date.now()})});
+    const arr=[]; s.forEach(c=>{const x=c.val()||{}; arr.push({id:c.key, dept:String(x.dept||''), desc:String(x.desc||''), thumb:x.thumb, editedAt:x.editedAt, createdAt:typeof x.createdAt==='number'?x.createdAt:Date.now()})});
     S.events=arr.reverse(); done('events');
   },fail);
   F.onAuthStateChanged(auth,u=>{
-    if(!u){S.uid=null; S.mod=false; S.email=''; F.signInAnonymously(auth).catch(err=>{console.error(err); banner('익명 접속에 실패했어요. 새로고침해 주세요.')}); renderAdmin(); syncSubs(); return}
+    if(!u){S.uid=null; S.mod=false; S.email=''; watchMine(); F.signInAnonymously(auth).catch(err=>{console.error(err); banner('익명 접속에 실패했어요. 새로고침해 주세요.')}); renderAdmin(); syncSubs(); return}
     S.uid=u.uid; S.email=u.isAnonymous?'':(u.email||''); S.mod=!u.isAnonymous&&ADMIN_EMAILS.includes(u.email);
-    syncSubs(); renderAdmin(); renderAll();
+    watchMine(); syncSubs(); renderAdmin(); renderAll();
   });
 })();
 </script>
