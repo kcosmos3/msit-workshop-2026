@@ -6,7 +6,7 @@
 <title>1차관실 워크숍</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Schibsted+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&family=Schibsted+Grotesk:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#13201a,#e8f3ec);--sub:light-dark(#566a5f,#a9c2b4);--pri:#17603a;--prid:light-dark(#145533,#7fd49e);--pink:light-dark(#e2f1e7,#15301f);--pinkink:light-dark(#123d26,#cdeed8);--card:light-dark(#f1f6f2,#0f2219);--line:light-dark(#d9e7de,#1f3d2c)}
 *{box-sizing:border-box;min-width:0}
@@ -98,7 +98,11 @@ nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px s
 nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;color:var(--sub);text-decoration:none;font-size:12px;font-weight:500;text-align:center;line-height:1.2;padding:4px}
 nav a svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav a[aria-current=page]{color:var(--prid);font-weight:700}
-body.home nav{display:none}body.home{padding-bottom:env(safe-area-inset-bottom)}
+body.home nav{display:none}body.home header{display:none}
+.pwrap{position:relative;aspect-ratio:900/1272;overflow:hidden;margin:0 calc(-1 * max(4vw,14px));--s:.4}
+@media(min-width:600px){.pwrap{margin:20px 0 0;border-radius:18px}}
+.poster{position:absolute;left:0;top:0;transform:scale(var(--s));transform-origin:0 0}
+.poster *{box-sizing:content-box}body.home{padding-bottom:env(safe-area-inset-bottom)}
 #toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
@@ -110,6 +114,102 @@ body.home nav{display:none}body.home{padding-bottom:env(safe-area-inset-bottom)}
 <div id="banner"></div>
 <main>
 <section class="view" id="v-home">
+  <div class="pwrap" id="pwrap" role="img" aria-label="과기정통부 1차관실 송년 워크숍 포스터: 12월 18일(금) 오후 2시~6시, 4층 강당. 1부(14:00~16:00, 전체 직원) 자룡님과의 타운홀 미팅, 2026년 연말 결산, 명사 특강, 경품 추첨. 2부(16:00~18:00, 팀장급 이상 및 과 총괄) 2027년 업무계획 논의.">
+  <div class="poster" aria-hidden="true" style="position: relative; width: 900px; height: 1272px; overflow: hidden; background: #0f4d32; font-family: 'Noto Sans KR', sans-serif; color: #ffffff">
+
+
+  <svg aria-hidden="true" width="900" height="1272" viewBox="0 0 900 1272" style="position: absolute; left: 0; top: 0">
+    <defs>
+      <g id="flake" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none">
+        <path d="M0 -14 V14 M-12 -7 L12 7 M-12 7 L12 -7"></path>
+        <path d="M-4 -10 L0 -6 L4 -10 M-4 10 L0 6 L4 10"></path>
+      </g>
+    </defs>
+    <path d="M0 26 Q 60 64 120 30 T 240 32 T 360 28 T 480 34 T 600 28 T 720 34 T 840 28 T 960 30" stroke="#0a3a25" stroke-width="3" fill="none"></path>
+    <g>
+      <circle cx="60" cy="47" r="10" fill="#f2c14e"></circle><circle cx="180" cy="48" r="10" fill="#d62839"></circle>
+      <circle cx="300" cy="46" r="10" fill="#7fd1ff"></circle><circle cx="420" cy="50" r="10" fill="#f2c14e"></circle>
+      <circle cx="540" cy="46" r="10" fill="#d62839"></circle><circle cx="660" cy="50" r="10" fill="#7fd1ff"></circle>
+      <circle cx="780" cy="46" r="10" fill="#f2c14e"></circle>
+    </g>
+    <use href="#flake" transform="translate(84 330) scale(1.3)" opacity="0.85"></use>
+    <use href="#flake" transform="translate(820 300) scale(1.6)" opacity="0.7"></use>
+    <use href="#flake" transform="translate(800 640) scale(1.1)" opacity="0.8"></use>
+    <use href="#flake" transform="translate(60 690) scale(1.5)" opacity="0.6"></use>
+    <use href="#flake" transform="translate(710 410) scale(0.9)" opacity="0.9"></use>
+    <use href="#flake" transform="translate(150 560) scale(0.8)" opacity="0.7"></use>
+    <g fill="#ffffff">
+      <circle cx="40" cy="180" r="4" opacity="0.6"></circle><circle cx="860" cy="150" r="5" opacity="0.6"></circle>
+      <circle cx="250" cy="420" r="3" opacity="0.7"></circle><circle cx="640" cy="330" r="4" opacity="0.5"></circle>
+      <circle cx="860" cy="520" r="3" opacity="0.7"></circle><circle cx="30" cy="470" r="5" opacity="0.5"></circle>
+      <circle cx="120" cy="980" r="4" opacity="0.6"></circle><circle cx="780" cy="990" r="5" opacity="0.6"></circle>
+      <circle cx="560" cy="180" r="3" opacity="0.6"></circle><circle cx="330" cy="150" r="3" opacity="0.6"></circle>
+    </g>
+    <path d="M0 1040 Q 160 990 320 1030 T 640 1020 T 900 1010 V 1272 H 0 Z" fill="#f4f8f5"></path>
+  </svg>
+
+  <div style="position: absolute; left: 0; right: 0; top: 112px; display: flex; flex-direction: column; align-items: center; text-align: center">
+    <div style="font-size: 46px; font-weight: 900; line-height: 1.15; color: #f2c14e">과기정통부 1차관실</div>
+    <div style="font-family: 'Black Han Sans', sans-serif; font-size: 128px; line-height: 0.98; color: #ffffff; text-shadow: 7px 7px 0 #b3121f; height: 104px; margin-top: 20px">송년 워크숍</div>
+  </div>
+
+  <div style="position: absolute; left: 66px; right: 66px; top: 434px; background: #ffffff; color: #071f14; border: 4px solid #071f14; border-radius: 26px; box-shadow: 10px 10px 0 #071f14; padding: 28px 38px 34px; display: flex; flex-direction: column; gap: 20px; height: 429px">
+    <div style="font-family: 'Black Han Sans', sans-serif; font-size: 34px; line-height: 1.2; color: #0f4d32; text-align: center">행사 순서</div>
+    <div style="display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 22px; align-items: start">
+      <div style="text-align: center">
+        <div style="background: #d62839; color: #ffffff; border: 3px solid #071f14; border-radius: 16px; font-family: 'Black Han Sans', sans-serif; font-size: 40px; line-height: 1.25; box-shadow: 4px 4px 0 #071f14">1부</div>
+        <div style="margin-top: 10px; font-size: 21px; font-weight: 900; white-space: nowrap">14:00 – 16:00</div>
+        <div style="display: inline-block; margin-top: 6px; background: #e8f3ec; color: #0f4d32; border-radius: 999px; padding: 2px 12px; font-size: 16px; font-weight: 700">전체 직원</div>
+      </div>
+      <ul style="list-style: none; margin: 0; padding: 4px 0 0; display: flex; flex-direction: column; gap: 10px"><li style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; font-size: 29px; font-weight: 900; line-height: 1.3"><span style="width: 14px; height: 14px; border-radius: 50%; background: #d62839; flex: none; box-shadow: 0 0 0 3px #071f14"></span>자룡님과의 타운홀 미팅<span style="display: inline-block; transform: rotate(-3deg); background: #f2c14e; color: #071f14; border: 2.5px solid #071f14; border-radius: 999px; padding: 2px 12px; font-size: 17px; font-weight: 900">자룡님께 물어보세요!</span></li><li style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; font-size: 29px; font-weight: 900; line-height: 1.3"><span style="width: 14px; height: 14px; border-radius: 50%; background: #d62839; flex: none; box-shadow: 0 0 0 3px #071f14"></span>2026년 연말 결산</li><li style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; font-size: 29px; font-weight: 900; line-height: 1.3"><span style="width: 14px; height: 14px; border-radius: 50%; background: #d62839; flex: none; box-shadow: 0 0 0 3px #071f14"></span>명사 특강</li><li style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; font-size: 29px; font-weight: 900; line-height: 1.3"><span style="width: 14px; height: 14px; border-radius: 50%; background: #d62839; flex: none; box-shadow: 0 0 0 3px #071f14"></span>경품 추첨</li></ul>
+    </div>
+    <div style="border-top: 3px dashed #071f14"></div>
+    <div style="display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 22px; align-items: start">
+      <div style="text-align: center">
+        <div style="background: #0f4d32; color: #ffffff; border: 3px solid #071f14; border-radius: 16px; font-family: 'Black Han Sans', sans-serif; font-size: 40px; line-height: 1.25; box-shadow: 4px 4px 0 #071f14">2부</div>
+        <div style="margin-top: 10px; font-size: 21px; font-weight: 900; white-space: nowrap">16:00 – 18:00</div>
+        <div style="display: inline-block; margin-top: 6px; background: #e8f3ec; color: #0f4d32; border-radius: 14px; padding: 3px 10px; font-size: 16px; font-weight: 700; line-height: 1.35">팀장급 이상<br>및 과 총괄</div>
+      </div>
+      <ul style="list-style: none; margin: 0; padding: 4px 0 0; display: flex; flex-direction: column; gap: 10px"><li style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; font-size: 29px; font-weight: 900; line-height: 1.3"><span style="width: 14px; height: 14px; border-radius: 50%; background: #0f4d32; flex: none; box-shadow: 0 0 0 3px #071f14"></span>2027년 업무계획 논의</li></ul>
+    </div>
+  </div>
+
+  
+
+  
+
+  <div style="position: absolute; left: 657px; top: 285px; width: 210px; height: 210px; transform: rotate(10deg)">
+    <svg aria-hidden="true" width="210" height="210" viewBox="0 0 230 230" style="position: absolute; left: 0; top: 0"><path d="M115 6 L134 42 L173 26 L172 68 L213 74 L190 108 L222 135 L183 150 L194 190 L155 185 L141 224 L115 194 L89 224 L75 185 L36 190 L47 150 L8 135 L40 108 L17 74 L58 68 L57 26 L96 42 Z" fill="#ffffff" stroke="#071f14" stroke-width="4" stroke-linejoin="round"></path></svg>
+    <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #b3121f">
+      <div style="font-size: 22px; font-weight: 700">경품</div>
+      <div style="font-family: 'Black Han Sans', sans-serif; font-size: 42px; line-height: 1">다수</div>
+      <div style="font-size: 22px; font-weight: 700">추첨</div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 40px; right: 40px; bottom: 44px; height: 214px; background: #ffffff; color: #071f14; border: 4px solid #071f14; border-radius: 26px; box-shadow: 10px 10px 0 #b3121f; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 196px; align-items: center">
+    <div style="padding: 0 24px 0 32px; border-right: 3px dashed #071f14; display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 21px; font-weight: 700; color: #b3121f">일시</div>
+      <div style="font-family: 'Black Han Sans', sans-serif; font-size: 42px; line-height: 1.1">12월 18일 (금)</div>
+      <div style="font-size: 28px; font-weight: 900">오후 2시 ~ 6시</div>
+    </div>
+    <div style="padding: 0 24px; border-right: 3px dashed #071f14; display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 21px; font-weight: 700; color: #b3121f">장소</div>
+      <div style="font-family: 'Black Han Sans', sans-serif; font-size: 42px; line-height: 1.1">4층 강당</div>
+      <div style="font-size: 18px; font-weight: 500; color: #3c4a43">질문·사진 공유는 QR로</div>
+    </div>
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMyAzMyIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cmVjdCB3aWR0aD0iMzMiIGhlaWdodD0iMzMiIGZpbGw9IiNmZmZmZmYiLz48cGF0aCBkPSJNMiAyaDF2MWgtMXpNMyAyaDF2MWgtMXpNNCAyaDF2MWgtMXpNNSAyaDF2MWgtMXpNNiAyaDF2MWgtMXpNNyAyaDF2MWgtMXpNOCAyaDF2MWgtMXpNMTAgMmgxdjFoLTF6TTExIDJoMXYxaC0xek0xMyAyaDF2MWgtMXpNMTQgMmgxdjFoLTF6TTE2IDJoMXYxaC0xek0xOCAyaDF2MWgtMXpNMjEgMmgxdjFoLTF6TTI0IDJoMXYxaC0xek0yNSAyaDF2MWgtMXpNMjYgMmgxdjFoLTF6TTI3IDJoMXYxaC0xek0yOCAyaDF2MWgtMXpNMjkgMmgxdjFoLTF6TTMwIDJoMXYxaC0xek0yIDNoMXYxaC0xek04IDNoMXYxaC0xek0xMCAzaDF2MWgtMXpNMTMgM2gxdjFoLTF6TTE2IDNoMXYxaC0xek0yNCAzaDF2MWgtMXpNMzAgM2gxdjFoLTF6TTIgNGgxdjFoLTF6TTQgNGgxdjFoLTF6TTUgNGgxdjFoLTF6TTYgNGgxdjFoLTF6TTggNGgxdjFoLTF6TTExIDRoMXYxaC0xek0xMiA0aDF2MWgtMXpNMTMgNGgxdjFoLTF6TTE0IDRoMXYxaC0xek0xNSA0aDF2MWgtMXpNMTggNGgxdjFoLTF6TTIxIDRoMXYxaC0xek0yMiA0aDF2MWgtMXpNMjQgNGgxdjFoLTF6TTI2IDRoMXYxaC0xek0yNyA0aDF2MWgtMXpNMjggNGgxdjFoLTF6TTMwIDRoMXYxaC0xek0yIDVoMXYxaC0xek00IDVoMXYxaC0xek01IDVoMXYxaC0xek02IDVoMXYxaC0xek04IDVoMXYxaC0xek0xMCA1aDF2MWgtMXpNMTMgNWgxdjFoLTF6TTE1IDVoMXYxaC0xek0xNyA1aDF2MWgtMXpNMTggNWgxdjFoLTF6TTE5IDVoMXYxaC0xek0yMCA1aDF2MWgtMXpNMjEgNWgxdjFoLTF6TTI0IDVoMXYxaC0xek0yNiA1aDF2MWgtMXpNMjcgNWgxdjFoLTF6TTI4IDVoMXYxaC0xek0zMCA1aDF2MWgtMXpNMiA2aDF2MWgtMXpNNCA2aDF2MWgtMXpNNSA2aDF2MWgtMXpNNiA2aDF2MWgtMXpNOCA2aDF2MWgtMXpNMTEgNmgxdjFoLTF6TTE1IDZoMXYxaC0xek0xNiA2aDF2MWgtMXpNMTcgNmgxdjFoLTF6TTE4IDZoMXYxaC0xek0xOSA2aDF2MWgtMXpNMjAgNmgxdjFoLTF6TTIxIDZoMXYxaC0xek0yMiA2aDF2MWgtMXpNMjQgNmgxdjFoLTF6TTI2IDZoMXYxaC0xek0yNyA2aDF2MWgtMXpNMjggNmgxdjFoLTF6TTMwIDZoMXYxaC0xek0yIDdoMXYxaC0xek04IDdoMXYxaC0xek0xMSA3aDF2MWgtMXpNMTIgN2gxdjFoLTF6TTE0IDdoMXYxaC0xek0xNiA3aDF2MWgtMXpNMjEgN2gxdjFoLTF6TTI0IDdoMXYxaC0xek0zMCA3aDF2MWgtMXpNMiA4aDF2MWgtMXpNMyA4aDF2MWgtMXpNNCA4aDF2MWgtMXpNNSA4aDF2MWgtMXpNNiA4aDF2MWgtMXpNNyA4aDF2MWgtMXpNOCA4aDF2MWgtMXpNMTAgOGgxdjFoLTF6TTEyIDhoMXYxaC0xek0xNCA4aDF2MWgtMXpNMTYgOGgxdjFoLTF6TTE4IDhoMXYxaC0xek0yMCA4aDF2MWgtMXpNMjIgOGgxdjFoLTF6TTI0IDhoMXYxaC0xek0yNSA4aDF2MWgtMXpNMjYgOGgxdjFoLTF6TTI3IDhoMXYxaC0xek0yOCA4aDF2MWgtMXpNMjkgOGgxdjFoLTF6TTMwIDhoMXYxaC0xek0xMCA5aDF2MWgtMXpNMTEgOWgxdjFoLTF6TTEyIDloMXYxaC0xek0xMyA5aDF2MWgtMXpNMTkgOWgxdjFoLTF6TTIyIDloMXYxaC0xek0yIDEwaDF2MWgtMXpNNCAxMGgxdjFoLTF6TTUgMTBoMXYxaC0xek03IDEwaDF2MWgtMXpNOCAxMGgxdjFoLTF6TTkgMTBoMXYxaC0xek0xMiAxMGgxdjFoLTF6TTE1IDEwaDF2MWgtMXpNMTggMTBoMXYxaC0xek0xOSAxMGgxdjFoLTF6TTIxIDEwaDF2MWgtMXpNMjIgMTBoMXYxaC0xek0yNCAxMGgxdjFoLTF6TTI3IDEwaDF2MWgtMXpNMjkgMTBoMXYxaC0xek0zMCAxMGgxdjFoLTF6TTIgMTFoMXYxaC0xek00IDExaDF2MWgtMXpNNiAxMWgxdjFoLTF6TTcgMTFoMXYxaC0xek05IDExaDF2MWgtMXpNMTAgMTFoMXYxaC0xek0xMiAxMWgxdjFoLTF6TTE1IDExaDF2MWgtMXpNMTggMTFoMXYxaC0xek0yMSAxMWgxdjFoLTF6TTIyIDExaDF2MWgtMXpNMjMgMTFoMXYxaC0xek0yNCAxMWgxdjFoLTF6TTI2IDExaDF2MWgtMXpNMzAgMTFoMXYxaC0xek00IDEyaDF2MWgtMXpNNyAxMmgxdjFoLTF6TTggMTJoMXYxaC0xek05IDEyaDF2MWgtMXpNMTEgMTJoMXYxaC0xek0xMyAxMmgxdjFoLTF6TTE0IDEyaDF2MWgtMXpNMTUgMTJoMXYxaC0xek0yMyAxMmgxdjFoLTF6TTI0IDEyaDF2MWgtMXpNMjUgMTJoMXYxaC0xek0yOCAxMmgxdjFoLTF6TTI5IDEyaDF2MWgtMXpNMiAxM2gxdjFoLTF6TTYgMTNoMXYxaC0xek03IDEzaDF2MWgtMXpNMTAgMTNoMXYxaC0xek0xMSAxM2gxdjFoLTF6TTEyIDEzaDF2MWgtMXpNMTQgMTNoMXYxaC0xek0xNyAxM2gxdjFoLTF6TTIyIDEzaDF2MWgtMXpNMjMgMTNoMXYxaC0xek0yNCAxM2gxdjFoLTF6TTI1IDEzaDF2MWgtMXpNMzAgMTNoMXYxaC0xek00IDE0aDF2MWgtMXpNNyAxNGgxdjFoLTF6TTggMTRoMXYxaC0xek05IDE0aDF2MWgtMXpNMTAgMTRoMXYxaC0xek0xMiAxNGgxdjFoLTF6TTE2IDE0aDF2MWgtMXpNMTkgMTRoMXYxaC0xek0yMCAxNGgxdjFoLTF6TTIxIDE0aDF2MWgtMXpNMjUgMTRoMXYxaC0xek0yNyAxNGgxdjFoLTF6TTI4IDE0aDF2MWgtMXpNMiAxNWgxdjFoLTF6TTYgMTVoMXYxaC0xek03IDE1aDF2MWgtMXpNMTAgMTVoMXYxaC0xek0xMSAxNWgxdjFoLTF6TTEyIDE1aDF2MWgtMXpNMTMgMTVoMXYxaC0xek0xNiAxNWgxdjFoLTF6TTE3IDE1aDF2MWgtMXpNMTkgMTVoMXYxaC0xek0yMCAxNWgxdjFoLTF6TTIxIDE1aDF2MWgtMXpNMjMgMTVoMXYxaC0xek0yNCAxNWgxdjFoLTF6TTI4IDE1aDF2MWgtMXpNMjkgMTVoMXYxaC0xek0zMCAxNWgxdjFoLTF6TTIgMTZoMXYxaC0xek00IDE2aDF2MWgtMXpNNiAxNmgxdjFoLTF6TTggMTZoMXYxaC0xek05IDE2aDF2MWgtMXpNMTAgMTZoMXYxaC0xek0xMSAxNmgxdjFoLTF6TTEyIDE2aDF2MWgtMXpNMTMgMTZoMXYxaC0xek0xNCAxNmgxdjFoLTF6TTE1IDE2aDF2MWgtMXpNMTggMTZoMXYxaC0xek0xOSAxNmgxdjFoLTF6TTIwIDE2aDF2MWgtMXpNMjEgMTZoMXYxaC0xek0yMyAxNmgxdjFoLTF6TTI0IDE2aDF2MWgtMXpNMjUgMTZoMXYxaC0xek0yOCAxNmgxdjFoLTF6TTI5IDE2aDF2MWgtMXpNMzAgMTZoMXYxaC0xek0zIDE3aDF2MWgtMXpNNCAxN2gxdjFoLTF6TTcgMTdoMXYxaC0xek05IDE3aDF2MWgtMXpNMTEgMTdoMXYxaC0xek0xMiAxN2gxdjFoLTF6TTE2IDE3aDF2MWgtMXpNMTcgMTdoMXYxaC0xek0xOCAxN2gxdjFoLTF6TTIwIDE3aDF2MWgtMXpNMjQgMTdoMXYxaC0xek0yOSAxN2gxdjFoLTF6TTIgMThoMXYxaC0xek04IDE4aDF2MWgtMXpNOSAxOGgxdjFoLTF6TTExIDE4aDF2MWgtMXpNMTYgMThoMXYxaC0xek0xNyAxOGgxdjFoLTF6TTIxIDE4aDF2MWgtMXpNMjIgMThoMXYxaC0xek0yMyAxOGgxdjFoLTF6TTI1IDE4aDF2MWgtMXpNMjYgMThoMXYxaC0xek0yNyAxOGgxdjFoLTF6TTI5IDE4aDF2MWgtMXpNMyAxOWgxdjFoLTF6TTUgMTloMXYxaC0xek03IDE5aDF2MWgtMXpNMTEgMTloMXYxaC0xek0xMiAxOWgxdjFoLTF6TTE0IDE5aDF2MWgtMXpNMTYgMTloMXYxaC0xek0xNyAxOWgxdjFoLTF6TTE5IDE5aDF2MWgtMXpNMjIgMTloMXYxaC0xek0yNSAxOWgxdjFoLTF6TTI3IDE5aDF2MWgtMXpNMjggMTloMXYxaC0xek0yOSAxOWgxdjFoLTF6TTIgMjBoMXYxaC0xek01IDIwaDF2MWgtMXpNOCAyMGgxdjFoLTF6TTEwIDIwaDF2MWgtMXpNMTEgMjBoMXYxaC0xek0xNCAyMGgxdjFoLTF6TTE1IDIwaDF2MWgtMXpNMTYgMjBoMXYxaC0xek0xNyAyMGgxdjFoLTF6TTE4IDIwaDF2MWgtMXpNMTkgMjBoMXYxaC0xek0yMiAyMGgxdjFoLTF6TTI0IDIwaDF2MWgtMXpNMjUgMjBoMXYxaC0xek0yOCAyMGgxdjFoLTF6TTkgMjFoMXYxaC0xek0xNSAyMWgxdjFoLTF6TTE2IDIxaDF2MWgtMXpNMTggMjFoMXYxaC0xek0xOSAyMWgxdjFoLTF6TTIxIDIxaDF2MWgtMXpNMjIgMjFoMXYxaC0xek0yMyAyMWgxdjFoLTF6TTI0IDIxaDF2MWgtMXpNMjUgMjFoMXYxaC0xek0yOCAyMWgxdjFoLTF6TTIgMjJoMXYxaC0xek0zIDIyaDF2MWgtMXpNNCAyMmgxdjFoLTF6TTUgMjJoMXYxaC0xek02IDIyaDF2MWgtMXpNOCAyMmgxdjFoLTF6TTEwIDIyaDF2MWgtMXpNMTMgMjJoMXYxaC0xek0xNCAyMmgxdjFoLTF6TTE1IDIyaDF2MWgtMXpNMTYgMjJoMXYxaC0xek0xOCAyMmgxdjFoLTF6TTE5IDIyaDF2MWgtMXpNMjAgMjJoMXYxaC0xek0yMSAyMmgxdjFoLTF6TTIyIDIyaDF2MWgtMXpNMjMgMjJoMXYxaC0xek0yNCAyMmgxdjFoLTF6TTI1IDIyaDF2MWgtMXpNMjYgMjJoMXYxaC0xek0yNyAyMmgxdjFoLTF6TTI4IDIyaDF2MWgtMXpNMTAgMjNoMXYxaC0xek0xMSAyM2gxdjFoLTF6TTEzIDIzaDF2MWgtMXpNMTQgMjNoMXYxaC0xek0xOCAyM2gxdjFoLTF6TTIxIDIzaDF2MWgtMXpNMjIgMjNoMXYxaC0xek0yNiAyM2gxdjFoLTF6TTI3IDIzaDF2MWgtMXpNMjggMjNoMXYxaC0xek0yOSAyM2gxdjFoLTF6TTMwIDIzaDF2MWgtMXpNMiAyNGgxdjFoLTF6TTMgMjRoMXYxaC0xek00IDI0aDF2MWgtMXpNNSAyNGgxdjFoLTF6TTYgMjRoMXYxaC0xek03IDI0aDF2MWgtMXpNOCAyNGgxdjFoLTF6TTEwIDI0aDF2MWgtMXpNMTEgMjRoMXYxaC0xek0xNCAyNGgxdjFoLTF6TTE2IDI0aDF2MWgtMXpNMTggMjRoMXYxaC0xek0yMCAyNGgxdjFoLTF6TTIxIDI0aDF2MWgtMXpNMjIgMjRoMXYxaC0xek0yNCAyNGgxdjFoLTF6TTI2IDI0aDF2MWgtMXpNMjcgMjRoMXYxaC0xek0yOSAyNGgxdjFoLTF6TTIgMjVoMXYxaC0xek04IDI1aDF2MWgtMXpNMTAgMjVoMXYxaC0xek0xMSAyNWgxdjFoLTF6TTEyIDI1aDF2MWgtMXpNMTUgMjVoMXYxaC0xek0xNiAyNWgxdjFoLTF6TTE3IDI1aDF2MWgtMXpNMTggMjVoMXYxaC0xek0yMiAyNWgxdjFoLTF6TTI2IDI1aDF2MWgtMXpNMjcgMjVoMXYxaC0xek0yIDI2aDF2MWgtMXpNNCAyNmgxdjFoLTF6TTUgMjZoMXYxaC0xek02IDI2aDF2MWgtMXpNOCAyNmgxdjFoLTF6TTEyIDI2aDF2MWgtMXpNMTcgMjZoMXYxaC0xek0xOSAyNmgxdjFoLTF6TTIyIDI2aDF2MWgtMXpNMjMgMjZoMXYxaC0xek0yNCAyNmgxdjFoLTF6TTI1IDI2aDF2MWgtMXpNMjYgMjZoMXYxaC0xek0yOCAyNmgxdjFoLTF6TTIgMjdoMXYxaC0xek00IDI3aDF2MWgtMXpNNSAyN2gxdjFoLTF6TTYgMjdoMXYxaC0xek04IDI3aDF2MWgtMXpNMTAgMjdoMXYxaC0xek0xMyAyN2gxdjFoLTF6TTE0IDI3aDF2MWgtMXpNMTcgMjdoMXYxaC0xek0xOCAyN2gxdjFoLTF6TTE5IDI3aDF2MWgtMXpNMjEgMjdoMXYxaC0xek0yMyAyN2gxdjFoLTF6TTI2IDI3aDF2MWgtMXpNMjcgMjdoMXYxaC0xek0zMCAyN2gxdjFoLTF6TTIgMjhoMXYxaC0xek00IDI4aDF2MWgtMXpNNSAyOGgxdjFoLTF6TTYgMjhoMXYxaC0xek04IDI4aDF2MWgtMXpNMTAgMjhoMXYxaC0xek0xMSAyOGgxdjFoLTF6TTEyIDI4aDF2MWgtMXpNMTUgMjhoMXYxaC0xek0xOCAyOGgxdjFoLTF6TTIwIDI4aDF2MWgtMXpNMjEgMjhoMXYxaC0xek0yMiAyOGgxdjFoLTF6TTIzIDI4aDF2MWgtMXpNMjUgMjhoMXYxaC0xek0yOCAyOGgxdjFoLTF6TTMwIDI4aDF2MWgtMXpNMiAyOWgxdjFoLTF6TTggMjloMXYxaC0xek0xMiAyOWgxdjFoLTF6TTE0IDI5aDF2MWgtMXpNMTUgMjloMXYxaC0xek0xNiAyOWgxdjFoLTF6TTIyIDI5aDF2MWgtMXpNMjMgMjloMXYxaC0xek0yNSAyOWgxdjFoLTF6TTI2IDI5aDF2MWgtMXpNMjcgMjloMXYxaC0xek0yOSAyOWgxdjFoLTF6TTIgMzBoMXYxaC0xek0zIDMwaDF2MWgtMXpNNCAzMGgxdjFoLTF6TTUgMzBoMXYxaC0xek02IDMwaDF2MWgtMXpNNyAzMGgxdjFoLTF6TTggMzBoMXYxaC0xek0xMCAzMGgxdjFoLTF6TTExIDMwaDF2MWgtMXpNMTUgMzBoMXYxaC0xek0xOCAzMGgxdjFoLTF6TTIwIDMwaDF2MWgtMXpNMjEgMzBoMXYxaC0xek0yMiAzMGgxdjFoLTF6TTI0IDMwaDF2MWgtMXpNMjYgMzBoMXYxaC0xek0yOSAzMGgxdjFoLTF6IiBmaWxsPSIjMDcxZjE0Ii8+PC9zdmc+" alt="참여 페이지 QR 코드 (msit-workshop-2026.vercel.app)" style="width: 148px; height: 148px; display: block; image-rendering: pixelated">
+      <div style="font-size: 15px; font-weight: 700">휴대폰으로 참여</div>
+    </div>
+  </div>
+<div style="position: absolute; left: 16px; top: 298px; width: 190px; height: 190px; border-radius: 50%; background: #f2c14e; color: #071f14; border: 4px solid #071f14; box-shadow: 6px 6px 0 #071f14; transform: rotate(-10deg); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center">
+    <div style="font-size: 22px; font-weight: 700">다과</div>
+    <div style="font-family: 'Black Han Sans', sans-serif; font-size: 46px; line-height: 1; font-style: normal">무제한</div>
+    <div style="font-size: 22px; font-weight: 700">제공</div>
+  </div>
+  </div>
+  </div>
   <h2>오늘 함께할 세 가지 코너</h2>
   <p class="lede">참여하고 싶은 코너를 눌러 주세요.</p>
   <div class="cards">
@@ -236,6 +336,7 @@ const errMsg = e => denied(e) ? '권한이 없어요. 내용을 확인해 주세
 const ago = ms => {if(!ms)return''; const s=(Date.now()-ms)/1000; if(s<60)return'방금'; if(s<3600)return Math.floor(s/60)+'분 전'; if(s<86400)return Math.floor(s/3600)+'시간 전'; const d=new Date(ms); return (d.getMonth()+1)+'/'+d.getDate()};
 const safeImg = u => typeof u==='string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u) ? u : '';
 
+{const w=$('#pwrap'); if(w){const fit=()=>w.style.setProperty('--s',w.clientWidth/900); new ResizeObserver(fit).observe(w); fit()}}
 function route(){const h=location.hash.slice(1); const t=TABS.includes(h)?h:'home'; document.body.classList.toggle('home',t==='home'); $$('.view').forEach(v=>v.hidden=v.id!=='v-'+t); $$('nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.t===t?'page':'false'))}
 addEventListener('hashchange',()=>{route(); scrollTo(0,0)}); route();
 
