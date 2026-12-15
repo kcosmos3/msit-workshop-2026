@@ -106,6 +106,34 @@ body.home nav{display:none}body.home header{display:none}
 #toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
+.ssbtn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--pri);color:#fff;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}
+.ssbtn svg{width:18px;height:18px;fill:currentColor}
+body.mod .ssbtn{display:inline-flex}
+#ss{position:fixed;inset:0;z-index:40;background:#06120c;color:#fff;overflow:hidden;font-family:"Noto Sans KR",sans-serif;cursor:none}
+#ss.ui{cursor:default}
+#ss[hidden]{display:none}
+.ss-bg{position:absolute;inset:-40px;background:center/cover no-repeat;filter:blur(36px) brightness(.45) saturate(1.2);transition:background-image .8s}
+.ss-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s ease}
+.ss-img.on{opacity:1;animation:kb 7s ease-out both}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
+.ss-shade{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,rgb(4 14 9/.88))}
+.ss-cap{position:absolute;left:max(4vw,20px);right:max(4vw,20px);bottom:calc(max(5vh,28px) + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;gap:10px;transition:opacity .6s}
+.ss-cap .dept{font-size:clamp(16px,2.4vw,30px);padding:4px 18px;background:#d62839}
+.ss-cap p{margin:0;font-size:clamp(18px,3vw,40px);font-weight:700;line-height:1.35;max-width:1100px;text-shadow:0 2px 12px #000a;white-space:pre-wrap;overflow-wrap:anywhere}
+.ss-title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:24px;background:#0f4d32;transition:opacity .8s}
+.ss-title small{font-size:clamp(18px,3vw,34px);font-weight:900;color:#f2c14e}
+.ss-title b{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:clamp(44px,9vw,120px);line-height:1.05;text-shadow:6px 6px 0 #b3121f}
+.ss-title span{font-size:clamp(16px,2.4vw,28px);opacity:.9}
+.ss-bar{position:absolute;left:0;right:0;top:0;height:5px;background:rgb(255 255 255/.15)}
+.ss-bar i{display:block;height:100%;width:0;background:#f2c14e}
+.ss-ctl{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;display:flex;align-items:center;gap:8px;opacity:0;transition:opacity .3s}
+#ss.ui .ss-ctl{opacity:1}
+.ss-ctl button{width:48px;height:48px;border-radius:50%;border:0;background:rgb(255 255 255/.16);color:#fff;cursor:pointer;display:grid;place-items:center}
+.ss-ctl button svg{width:22px;height:22px;fill:currentColor}
+.ss-ctl .cnt{font:700 15px "Schibsted Grotesk",sans-serif;padding:0 8px;min-width:64px;text-align:center}
+.ss-tap{position:absolute;top:0;bottom:0;width:30%;border:0;background:none;cursor:inherit}
+.ss-tap.l{left:0}.ss-tap.r{right:0}
+@media(prefers-reduced-motion:reduce){.ss-img.on{animation:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -248,7 +276,7 @@ body.home nav{display:none}body.home header{display:none}
     <textarea id="ev-desc" maxlength="300" placeholder="어떤 순간이었나요? 언제, 무슨 일이었는지 적어 주세요"></textarea>
     <div class="row"><span class="hint"><span class="num" id="c-ev">0</span>/300</span><button class="btn pri" type="submit" id="ev-go">올리기</button></div>
   </form>
-  <div class="bar"><h3>공유된 이벤트 <span class="num" id="n-ev">0</span>개</h3></div>
+  <div class="bar"><h3>공유된 이벤트 <span class="num" id="n-ev">0</span>개</h3><button type="button" class="ssbtn" id="ss-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>슬라이드쇼</button></div>
   <div class="gal" id="gal"><p class="empty">불러오는 중…</p></div>
 </section>
 
@@ -288,6 +316,22 @@ body.home nav{display:none}body.home header{display:none}
   <a href="#events" data-t="events"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>주요 이벤트</a>
   <a href="#praise" data-t="praise"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>칭찬합시다</a>
 </nav>
+<div id="ss" hidden role="dialog" aria-modal="true" aria-label="주요 이벤트 슬라이드쇼">
+  <div class="ss-bg" id="ss-bg"></div>
+  <img class="ss-img" id="ss-a" alt=""><img class="ss-img" id="ss-b" alt="">
+  <div class="ss-shade"></div>
+  <div class="ss-cap" id="ss-cap"><span class="dept" id="ss-dept"></span><p id="ss-desc"></p></div>
+  <div class="ss-title" id="ss-title"><small>과기정통부 1차관실</small><b>2026년 주요 이벤트</b><span id="ss-sub"></span></div>
+  <button type="button" class="ss-tap l" id="ss-tl" aria-label="이전 사진"></button><button type="button" class="ss-tap r" id="ss-tr" aria-label="다음 사진"></button>
+  <div class="ss-bar"><i id="ss-prog"></i></div>
+  <div class="ss-ctl">
+    <span class="cnt" id="ss-cnt"></span>
+    <button type="button" id="ss-prev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15.5 5 8.5 12l7 7-1.6 1.6L5.3 12l8.6-8.6z"/></svg></button>
+    <button type="button" id="ss-play" aria-label="일시정지"><svg viewBox="0 0 24 24"><path id="ss-pi" d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+    <button type="button" id="ss-next" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M8.5 5l7 7-7 7 1.6 1.6 8.6-8.6-8.6-8.6z"/></svg></button>
+    <button type="button" id="ss-x" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg></button>
+  </div>
+</div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <div class="top"><button class="x" type="button" id="lb-x" aria-label="닫기">×</button></div>
   <figure><img id="lb-img" alt=""><figcaption><span class="dept" id="lb-dept"></span><p id="lb-desc"></p></figcaption></figure>
@@ -471,6 +515,80 @@ $('#lb-x').addEventListener('click',closePhoto);
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE') closePhoto()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('open')) closePhoto()});
 
+/* ---------- 슬라이드쇼 (진행자 전용) ---------- */
+const SS={list:[], i:-1, timer:null, start:0, paused:false, cache:new Map(), front:'a', uiT:null, raf:0};
+const DUR=7000, TITLE_DUR=5000;
+async function fullPhoto(id){
+  if(SS.cache.has(id)) return SS.cache.get(id);
+  const p=F.get(F.ref(db,'eventPhotos/'+id)).then(s=>safeImg(s.val())).catch(()=>'');
+  SS.cache.set(id,p); return p;
+}
+function ssList(){return [...S.events].sort((a,b)=>a.createdAt-b.createdAt)}
+function ssShowTitle(end){
+  $('#ss-sub').textContent=end?`${SS.list.length}개의 순간을 함께 나눠 주셔서 고맙습니다`:`${SS.list.length}개의 순간`;
+  $('#ss-title').style.opacity=1; $('#ss-cap').style.opacity=0;
+  $('#ss-cnt').textContent=''; $('#ss-a').classList.remove('on'); $('#ss-b').classList.remove('on');
+}
+async function ssGo(i){
+  const n=SS.list.length;
+  if(i>n) i=-1;
+  if(i<-1) i=n;
+  SS.i=i;
+  if(i===-1||i===n){ if(i===-1) SS.list=ssList(); ssShowTitle(i===n); ssTick(); return }
+  const v=SS.list[i];
+  $('#ss-title').style.opacity=0;
+  $('#ss-cnt').textContent=(i+1)+' / '+n;
+  const url=(await fullPhoto(v.id))||safeImg(v.thumb);
+  if(SS.i!==i) return;
+  const back=SS.front==='a'?'b':'a', img=$('#ss-'+back), cur=$('#ss-'+SS.front);
+  img.alt=v.dept+' 주요 이벤트 사진'; img.src=url;
+  try{await img.decode()}catch(_){}
+  if(SS.i!==i) return;
+  img.classList.remove('on'); void img.offsetWidth; img.classList.add('on'); cur.classList.remove('on'); SS.front=back;
+  $('#ss-bg').style.backgroundImage=url?`url("${url}")`:'none';
+  $('#ss-dept').textContent=v.dept; $('#ss-desc').textContent=v.desc||''; $('#ss-cap').style.opacity=1;
+  ssTick();
+  for(const k of [1,2]){const nx=SS.list[i+k]; if(nx) fullPhoto(nx.id)}
+}
+function ssTick(){
+  clearTimeout(SS.timer); cancelAnimationFrame(SS.raf);
+  const dur=(SS.i===-1||SS.i===SS.list.length)?TITLE_DUR:DUR;
+  SS.start=performance.now(); SS.left=dur;
+  const bar=$('#ss-prog');
+  const step=t=>{ if(SS.paused) return; const p=Math.min(1,(t-SS.start)/SS.left); bar.style.width=(SS.done+(1-SS.done)*p)*100+'%'; if(p<1) SS.raf=requestAnimationFrame(step) };
+  SS.done=0;
+  if(!SS.paused){ SS.timer=setTimeout(()=>ssGo(SS.i+1),dur); SS.raf=requestAnimationFrame(step) }
+  SS.step=step;
+}
+function ssPause(on){
+  SS.paused=on; $('#ss-pi').setAttribute('d',on?'M8 5v14l11-7z':'M7 5h4v14H7zm6 0h4v14h-4z'); $('#ss-play').setAttribute('aria-label',on?'재생':'일시정지');
+  if(on){ clearTimeout(SS.timer); cancelAnimationFrame(SS.raf); const el=performance.now()-SS.start; SS.done=SS.done+(1-SS.done)*Math.min(1,el/SS.left); SS.left=Math.max(300,SS.left-el) }
+  else { SS.start=performance.now(); SS.timer=setTimeout(()=>ssGo(SS.i+1),SS.left); SS.raf=requestAnimationFrame(SS.step) }
+}
+function ssUI(){ const o=$('#ss'); o.classList.add('ui'); clearTimeout(SS.uiT); SS.uiT=setTimeout(()=>o.classList.remove('ui'),2500) }
+async function ssOpen(){
+  if(!S.events.length) return toast('아직 공유된 사진이 없어요');
+  const o=$('#ss'); o.hidden=false; SS.paused=false; $('#ss-pi').setAttribute('d','M7 5h4v14H7zm6 0h4v14h-4z'); $('#ss-play').setAttribute('aria-label','일시정지');
+  try{ if(o.requestFullscreen) await o.requestFullscreen() }catch(_){}
+  ssUI(); ssGo(-1);
+}
+function ssClose(){
+  clearTimeout(SS.timer); cancelAnimationFrame(SS.raf); $('#ss').hidden=true;
+  if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+}
+$('#ss-open').addEventListener('click',ssOpen);
+$('#ss-x').addEventListener('click',ssClose);
+$('#ss-next').addEventListener('click',()=>ssGo(SS.i+1)); $('#ss-tr').addEventListener('click',()=>ssGo(SS.i+1));
+$('#ss-prev').addEventListener('click',()=>ssGo(SS.i-1)); $('#ss-tl').addEventListener('click',()=>ssGo(SS.i-1));
+$('#ss-play').addEventListener('click',()=>ssPause(!SS.paused));
+$('#ss').addEventListener('pointermove',ssUI); $('#ss').addEventListener('pointerdown',ssUI);
+document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement&&!$('#ss').hidden) ssClose() });
+document.addEventListener('keydown',e=>{
+  if($('#ss').hidden) return;
+  if(e.key==='ArrowRight'){ssGo(SS.i+1)} else if(e.key==='ArrowLeft'){ssGo(SS.i-1)} else if(e.key===' '){e.preventDefault(); ssPause(!SS.paused)} else if(e.key==='Escape'){ssClose()} else return;
+  ssUI();
+});
+
 /* ---------- 공통 클릭: 사진 열기, 진행자 삭제 ---------- */
 document.addEventListener('click',async e=>{
   const o=e.target.closest('[data-open]'); if(o){openPhoto(o.dataset.open); return}
@@ -547,6 +665,7 @@ $('#login').addEventListener('submit',async e=>{
 });
 $('#logout').addEventListener('click',()=>F.signOut(auth));
 function renderAdmin(){
+  document.body.classList.toggle('mod',S.mod);
   const signed=S.email!=='';
   $('#login').hidden=signed; $('#logged').hidden=!signed;
   $('#who').textContent=signed?(S.mod?S.email+' 계정으로 진행자 모드입니다.':S.email+' 계정은 진행자 목록에 없어요.'):'';
